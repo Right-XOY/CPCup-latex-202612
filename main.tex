@@ -1,0 +1,991 @@
+%========================================================================================
+%  “C位”值多少？——票务市场余票压力下消费者选座溢价接受度调查
+%  单文件论文（编译方式：xelatex，需编译两遍以生成目录与交叉引用）
+%========================================================================================
+\documentclass[12pt,a4paper,fontset=windows]{ctexart}
+
+%============================== 页面与字体 ==============================
+\usepackage{geometry}
+\geometry{top=25mm,bottom=25mm,left=25mm,right=25mm}   % 版心宽 160mm
+\pagestyle{plain}
+\linespread{1.38}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{1em}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+
+%============================== 数学与图表 ==============================
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,float}
+\usepackage{array,tabularx,booktabs,multirow,longtable}
+\usepackage{caption,subcaption}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{titletoc}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+%============================== 颜色与版式 ==============================
+% 标题层级：一级居中黑体 15pt，二级/三级左对齐黑体 12pt
+\ctexset{
+  section = {
+    name      = {,},
+    number    = \chinese{section}、,
+    aftername = {},
+    format    = \centering\heiti\bfseries\fontsize{15pt}{22pt}\selectfont,
+    beforeskip = 3.5ex plus 1ex minus .2ex,
+    afterskip  = 2.3ex plus .2ex,
+  },
+  subsection = {
+    name      = {,},
+    number    = \arabic{section}.\arabic{subsection},
+    aftername = \hspace{0.6em},
+    format    = \raggedright\heiti\bfseries\fontsize{12pt}{18pt}\selectfont,
+    beforeskip = 3.25ex plus 1ex minus .2ex,
+    afterskip  = 1.5ex plus .2ex,
+  },
+  subsubsection = {
+    name      = {,},
+    number    = \arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+    aftername = \hspace{0.6em},
+    format    = \raggedright\heiti\bfseries\fontsize{12pt}{18pt}\selectfont,
+    beforeskip = 3.25ex plus 1ex minus .2ex,
+    afterskip  = 1.5ex plus .2ex,
+  },
+}
+
+% 目录、图目录、表目录
+\renewcommand{\contentsname}{目录}
+\renewcommand{\listfigurename}{图目录}
+\renewcommand{\listtablename}{表目录}
+\titlecontents{section}[0em]{\vspace{0.15\baselineskip}\heiti\bfseries\zihao{-4}}
+  {\thecontentslabel}{}{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsection}[2em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}
+  {\thecontentslabel\ }{}{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsubsection}[4em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}
+  {\thecontentslabel\ }{}{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{figure}[0em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}
+  {\thecontentslabel\quad}{}{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{table}[0em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}
+  {\thecontentslabel\quad}{}{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+
+% 图表标题：宋体小四加粗；表题在上，图题在下
+\DeclareCaptionFont{song}{\songti}
+\DeclareCaptionFont{minusfour}{\zihao{-4}}
+\captionsetup[figure]{format=hang,labelsep=quad,font={song,minusfour,bf},position=bottom}
+\captionsetup[table]{format=hang,labelsep=quad,font={song,minusfour,bf},position=top}
+
+% 表格：五号字、1.38 倍行距
+\renewcommand{\arraystretch}{1.38}
+\BeforeBeginEnvironment{tabular}{\zihao{-5}}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% 图片搜索路径
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.eps}
+\graphicspath{{figures/}{outputs/figures/cn/}{outputs/figures/en/}}
+
+% 列表间距
+\setlist{topsep=0.3em,partopsep=0pt,itemsep=0ex plus 0.1ex,parsep=0pt,
+  leftmargin=1.5em,rightmargin=0em,labelsep=0.5em,labelwidth=2em}
+
+% 浮动体比例
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\floatpagefraction}{0.85}
+
+% 超链接与交叉引用
+\hypersetup{
+  pdfstartview=FitH,
+  CJKbookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  colorlinks=true,
+  allcolors=black,
+  breaklinks=true,
+}
+\crefformat{figure}{#2图~#1#3}
+\crefformat{table}{#2表~#1#3}
+\crefformat{equation}{#2式~(#1)#3}
+
+% 摘要与关键词
+\renewenvironment{abstract}{%
+  \begin{center}
+    {\zihao{4}\heiti\bfseries 摘\quad 要\par}
+  \end{center}
+  \begin{quotation}
+}{%
+  \end{quotation}
+}
+\renewenvironment{quotation}
+  {\list{}{\listparindent 2em%
+    \itemindent\listparindent
+    \rightmargin 0pt
+    \leftmargin 0pt
+    \parsep 0pt plus 1pt}%
+   \item\relax}
+  {\endlist}
+\newcommand{\keywords}[1]{%
+  \par\vskip1ex
+  \noindent{\zihao{-4}\heiti 关键词：}~#1\par
+}
+
+% 常用辅助命令
+\newcommand{\fig}[3][0.9]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1\textwidth]{#2}
+    \caption{#3}
+  \end{figure}
+}
+\newcommand{\pendingfig}[2][0.6]{%
+  \begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][0.3\textheight][c]{#1\textwidth}{\centering\kaishu 待插入图片：#2}}
+    \caption{#2}
+  \end{figure}
+}
+\newcommand{\key}[1]{{\heiti\bfseries #1}}
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
+\newcommand{\supercite}[1]{\textsuperscript{\textsuperscript{\cite{#1}}}}
+\newcommand{\scite}[1]{\textsuperscript{\cite{#1}}}
+
+% 参考文献自动加入目录
+\AtBeginEnvironment{thebibliography}{%
+  \phantomsection
+  \addcontentsline{toc}{section}{\refname}%
+}
+
+%============================== 封面与背景图 ==============================
+% 背景图：封面页满幅铺底，正文页以浅色水印形式垫底
+\newif\ifcoverpage
+\coverpagetrue
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \ifcoverpage
+      \node[inner sep=0pt] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{figures/背景图.png}};
+    \else
+      \node[inner sep=0pt, opacity=0.26] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{figures/背景图.png}};
+    \fi
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+%========================================================================================
+%  封面页：封面图等比缩放至页面高度并居中，超出页面的部分裁去
+%========================================================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \clip (current page.south west) rectangle (current page.north east);
+  \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[height=\paperheight]{figures/封面图.jpg}};
+\end{tikzpicture}
+\null
+\newpage
+\coverpagefalse
+
+%========================================================================================
+%  摘要
+%========================================================================================
+\begin{abstract}
+演出经济是扩大文化消费、促进服务消费的重要增长点，票务市场的分区定价与动态调价在提升票房收益的同时，也关系到消费者对价格公平的感知与行业的可持续发展。余票紧张时适度提价可以回收高支付意愿消费者的剩余，却可能被理解为借稀缺加价并导致流失；现有研究多依赖成交与转售数据，难以揭示余票压力下个体溢价接受阈值的分布及其人群差异，平台缺乏“何时、对谁、加价多少”的量化依据。本文以近期有演唱会购票或观演经历的消费者为对象，围绕余票压力下C位溢价接受阈值的分布、影响因素与定价含义展开调查。
+
+研究通过嵌入可视化座位图的情景实验采集数据：随机呈现C位余票较多、适中、紧张三档情境，每档配额500份，共回收有效问卷\key{1500份}。问卷以680元C位票面价为基准设置740—920元涨价阶梯与620—380元降价阶梯，将首次拒绝C位报价的价位视为失效时点，以个体仍愿购买C位的最高价位相对票面的比例定义最高可接受溢价率（MAPR），并把阶梯回答还原为左删失、区间删失与右删失观测。在此基础上，运用Turnbull非参数估计刻画不同余票压力下的生存曲线与分位数，建立\key{区间删失加速失效时间（AFT）模型}，依据AIC在对数正态与Weibull分布间选择主模型，以参数自助法构造置信区间并估计边际效应，最后结合需求库存比模拟接受概率与每席期望收入，求解最优溢价。情景操纵检验通过，三组在进入情景前的特征基本均衡。
+
+分析表明，余票压力确实抬高溢价接受阈值，但其作用弱于消费者自身的价格敏感度。中位MAPR由余票较多时的0\%升至紧张时的\key{17.65\%}，右删失比例由10.0\%升至26.0\%；\key{对数正态AFT模型}给出余票适中、紧张的时间比分别为1.063与\key{1.184}，\key{价格敏感度每提高1分的时间比为0.898}。人群差异主要体现在阈值水平：余票紧张时低敏感群体中位MAPR为\key{28.72\%}，高敏感群体为\key{$-11.89$\%}；交互项联合检验不显著（$p=0.526$），说明余票压力的乘性作用在各人群中近似同质，分群定价应依据基准阈值，统一提价比例难以适配各层人群。容量约束下，\key{最优报价对应支付意愿分布的$1-1/\lambda$分位点}：余票紧张且$\lambda$取2、3、4时，低敏感群体的最优溢价为\key{17.06\%、29.71\%与37.50\%}（935元，属外推），中敏感群体为6.47\%、17.94\%与25.00\%，高敏感群体至多为13.68\%，Weibull分布下结论稳健。
+
+据此，平台应以余票压力、需求库存比与价格敏感度分层设定溢价上限，并以余票口径公示与涨幅约束减少消费者流失；本文的区间删失生存分析为票务动态定价提供了可复用的个体阈值测度工具。
+
+\keywords{余票压力；选座溢价接受度；区间删失；加速失效时间模型；情景实验}
+\end{abstract}
+\clearpage
+
+%========================================================================================
+%  目录与图表目录
+%========================================================================================
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+%========================================================================================
+%  正文
+%========================================================================================
+\section{问题缘起：一张门票背后的价格命题}
+
+\subsection{研究背景与问题提出}
+
+文化消费是扩大内需、促进服务消费的重要领域。2024年8月，国务院印发《关于促进服务消费高质量发展的意见》，明确提出扩大文化演出市场供给、提高审批效率、增加演出场次\upcite{guofa2024}；2023年文化和旅游部、公安部联合发布通知，在大型演出活动实行实名购票与实名入场，并要求建立合理的梯次退票机制、公开销售门票比例不得低于核准观众数量的85\%\upcite{mct2023}。政策支持与市场治理并行，推动了演出市场扩容：2025年全国大型演唱会票房295.58亿元，同比增长13.7\%，观演人次近3800万\upcite{capia2026,capia2026live}。
+
+市场扩张的同时，座位与价格的矛盾逐渐显现。热门场次在开票后短时间内售罄，票务平台随即在余票页面提示“仅剩少量”“即将售罄”，主办方也开始尝试分区定价、尾票调价与候补转售等价格手段。从经营角度看，余票数量是需求强度的直接信号：当C位余票所剩不多时适度提价，可以把支付意愿较高的消费者与支付意愿较低的消费者区分开来，提高每席收益并减少黄牛套利空间；从消费者角度看，同一座位在开票后随余票减少而涨价，容易被理解为利用稀缺信息进行的临时加价，进而引发价格不公平感，甚至导致原本愿意购票的消费者转向次位或放弃观看\upcite{kahneman1986,xia2004}。余票信息既是需求侧的价格线索，也是供给侧调节收入的杠杆，围绕它形成的价格命题难以凭经验直接回答。
+
+与市场热度相比，现有讨论大多停留在现象层面：媒体关注“临期涨价”“大数据看人下菜”，平台强调供需决定价格，学界则多从拍卖、转售与二级市场成交数据出发讨论票务市场的定价效率\upcite{rosenrosen1997,leslie2014,bhave2023}。这些研究能够说明价格在总量上如何形成，却难以回答一个更贴近经营决策的问题：在余票压力上升的特定时点，面对不同类型的消费者，C位票价究竟可以提高多少而不至于把消费者推离。消费者并非同质的“市场需求曲线”，其价格敏感度、对座位的偏好强度、观演频率以及对稀缺的感知都会改变其溢价接受阈值；如果只用平均支付意愿描述需求，就会掩盖阈值在人群中的分布，也难以支撑分层定价。
+
+由此，本文关注三个相互衔接的问题。其一，在不同余票压力下，消费者愿意为C位支付的最高溢价呈现怎样的分布，左删失与右删失分别占多大比例；其二，余票压力、价格敏感度、C位偏好与观演频率如何共同决定这一阈值，余票压力的作用是否随人群特征而变化；其三，在给定余票压力与需求库存比的条件下，票务平台可以设置多高的溢价，使接受概率与每席期望收入之间取得平衡。回答这三个问题，需要一种能够把个体选择还原为阈值区间、为阈值分布建模的测量框架，而非简单询问“愿意多付多少钱”。
+
+\subsection{研究目标与研究内容}
+
+围绕上述问题，本文的研究内容包括四部分。一是构建可测度的溢价接受指标：把受访者在离散价格阶梯上的连续选择看作阈值搜寻过程，将首次拒绝C位报价的位置定义为个体阈值上限，并把左删失、区间删失与右删失统一纳入观测框架。二是刻画阈值分布并识别其影响因素：先以Turnbull估计给出非参数生存曲线与分位数，再以区间删失加速失效时间模型估计余票压力、价格敏感度、C位偏好与观演频率的乘性效应，检验余票压力的作用是否随人群特征变化。三是输出可用于定价的分场景、分人群阈值：在不同余票压力与价格敏感度下给出MAPR分位数及置信区间，标注右删失尾部。四是求解容量约束下的最优溢价：结合需求库存比模拟接受概率与每席期望收入，并检验结论对分布假设与920元以上外推的敏感性。
+
+\subsection{研究意义与主要创新}
+
+从理论上看，本文将选座溢价接受度理解为一种在价格维度上被删失的支付意愿，把“在哪个价位放弃C位”转化为生存分析中的失效事件，使溢价接受度从笼统的态度评价变为可估计、可比较的分布参数。这一处理延续了支付意愿区间删失文献的思路\upcite{turnbull1976,buckley1979,lindsey1998}，并将其与票务市场的余票情境相结合，为解释“稀缺为何提高支付意愿”提供了个体阈值层面的证据。从实践上看，研究输出按余票压力、价格敏感分位与观演频率划分的阈值表与最优溢价表，能够直接服务于票务平台的尾票定价、候补规则设计与主办方的收益管理。
+
+本文的创新集中在四个方面。其一，指标层面，以离散价格阶梯构造个体溢价接受区间，并将左删失与右删失显式写入似然，避免把“拒绝所有报价”与“接受最高报价”两类边界样本丢弃或误作精确观测。其二，设计层面，将可视化座位图嵌入情景实验，用三组独立横截面分别呈现三档余票情境，使被试面对同一基准价格与座位结构，同时避免反复作答带来的需求效应与锚定干扰。其三，方法层面，在同一样本上衔接Turnbull分布刻画、区间删失AFT估计、自助法分位数与边际效应，并以Weibull分布、剔除快答样本、调整控制变量与去掉交互项等方式检验稳健性。其四，应用层面，把拟合的阈值分布与需求库存比（潜在需求与C位库存之比）结合，推导容量约束下的最优溢价条件，输出分场景、分人群的阈值曲面与溢价上限，并标注920元以上的外推区间与右删失尾部风险。
+
+\subsection{研究技术路线}
+
+研究按“测量—刻画—解释—决策”四个阶段展开，技术路线如\cref{fig:roadmap}所示：前三章完成情景实验、抽样配额与数据质控，并以阶梯回答还原个体MAPR区间；第四章以删失结构与Turnbull估计刻画溢价接受分布；第五章识别主效应、交互效应与边际效应并检验稳健性；第六、七章输出分场景、分人群的定价阈值与最优溢价；第八章据此提出定价与治理建议。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,node distance=4.2mm,
+  stage/.style={draw=black!55,rounded corners=2.5pt,align=center,minimum height=10mm,text width=103mm,inner sep=3pt,fill=black!2},
+  chap/.style={font=\footnotesize\heiti,text=black!70,anchor=west},
+  arr/.style={->,thick,draw=black!55}]
+\node[stage] (s1) {\textbf{情景实验与问卷设计}\quad 可视化座位图、三档余票压力、680元基准价与双向价格阶梯};
+\node[stage,below=of s1] (s2) {\textbf{数据收集、质控与均衡性检验}\quad 1500份有效样本、情景操纵检验、组间均衡与共线性诊断};
+\node[stage,below=of s2] (s3) {\textbf{非参数分布刻画}\quad 删失结构、\mbox{Turnbull}生存曲线、分位点与右删失比例};
+\node[stage,below=of s3] (s4) {\textbf{影响因素与异质性识别}\quad 区间删失\mbox{AFT}模型、分布选择、边际效应与稳健性检验};
+\node[stage,below=of s4] (s5) {\textbf{分场景分人群阈值输出}\quad \mbox{MAPR}分位数与置信区间、右删失尾部与三维阈值曲面};
+\node[stage,below=of s5] (s6) {\textbf{接受概率与最优溢价模拟}\quad 期望收入函数、需求库存比约束、分布敏感性与外推标注};
+\node[stage,below=of s6] (s7) {\textbf{结论与定价建议}\quad 平台分层溢价规则、行业治理启示、研究局限与展望};
+\node[chap,right=4mm of s1] {第二章};
+\foreach \i/\j/\c in {s1/s2/第三章,s2/s3/第四章,s3/s4/第五章,s4/s5/第六章,s5/s6/第七章,s6/s7/第八章}
+  {\draw[arr] (\i) -- (\j); \node[chap,right=4mm of \j] {\c};}
+\end{tikzpicture}
+\caption{研究技术路线}
+\label{fig:roadmap}
+\end{figure}
+
+\subsection{文献综述}
+
+与本文相关的研究可以归入三条脉络：票务市场的定价与收益管理、稀缺线索与价格公平感知、支付意愿的区间删失测量。三条脉络分别回答“价格如何随余票调整”“消费者如何理解稀缺与加价”“个体阈值如何被识别”，其交汇处正是本文的问题空间。
+
+\subsubsection{票务市场定价与收益管理}
+
+票务定价研究长期关注固定容量、需求不确定与消费者异质性条件下的价格选择。从隐含价格的角度看，同一场次不同座位对应不同的享乐价格\upcite{rosen1974}，余票压力则改变了消费者对位置可得性的判断。Rosen和Rosen\upcite{rosenrosen1997}以演出市场为对象，指出票面价低于市场出清价格时会产生排队、转售与租金耗散，主办方之所以不直接提价，部分原因在于价格变动会伤害消费者对公平的感知。Leslie和Sorensen\upcite{leslie2014}利用二级市场交易数据说明，转售价格能够反映一级市场的定价偏差，一级市场提价可以在一定程度上回收原本流向转售者的剩余。Bhave和Budish\upcite{bhave2023}进一步比较了一级市场拍卖与固定价格，发现拍卖能够减少转售租金，但会增加消费者的参与成本与价格波动。这些研究共同表明，余票与价格之间的关系并非单纯的市场出清问题，还涉及消费者对价格形成过程的接受程度。
+
+收益管理文献为“何时提价”提供了工具。Kimes\upcite{kimes1989}把收益管理概括为在合适的时间、以合适的价格把合适的容量分配给合适的顾客；Elmaghraby和Keskinocak\upcite{elmaghraby2003}与Bitran和Caldentey\upcite{bitran2003}系统梳理了库存约束下的动态定价模型，指出需求函数的形式、消费者异质性与容量约束的处理方式决定了最优价格的结构；den Boer\upcite{denboer2015}则从需求学习与价格实验的角度综述了动态定价的前沿。此类模型多假定需求曲线已知或可通过历史销量学习，对“消费者在某个余票水平上愿意接受的最高溢价”缺乏直接测度，因而难以指导余票页面上的具体报价。
+
+\subsubsection{稀缺线索、参考价格与价格公平}
+
+营销与行为决策研究为余票压力的作用提供了微观解释。Lynn\upcite{lynn1991}对稀缺效应文献的元分析显示，稀缺会提高商品的价值评价，其机制包括信息推断与情绪唤醒；Stock和Balachander\upcite{stock2005}从信号理论出发，说明厂商主动制造稀缺可以传递产品质量信息；Suri、Kohli和Monroe\upcite{suri2007}发现，感知稀缺会改变消费者对价格信息的加工方式，使其更依赖价格线索判断价值。这些研究说明，余票数量本身就是一个影响支付意愿的情境变量，但其结果多为组间均值差异，未给出个体层面的溢价接受阈值。
+
+参考价格与价格公平研究则解释了余票压力效应的边界。Tversky和Kahneman\upcite{tversky1974}指出，个体在不确定情境下会以可获得的线索作为锚点调整判断；Mazumdar、Raj和Sinha\upcite{mazumdar2005}综述了参考价格的形成、更新与作用，强调内部参考价格与外部价格线索共同决定价格评价；Kahneman、Knetsch和Thaler\upcite{kahneman1986}通过情景实验说明，消费者会以“禀赋”和“双重权利”标准判断涨价是否公平；Xia、Monroe和Cox\upcite{xia2004}构建了价格公平感知的概念框架，指出比较标准、归因与结果评价共同决定不公平感；Haws和Bearden\upcite{haws2006}发现，动态定价下的公平感知会随价格差异幅度与信息来源变化。按照这一逻辑，余票紧张时的加价既可能被理解为“物以稀为贵”，也可能被理解为“乘人之危”，其净效应取决于消费者的价格敏感度、对座位的偏好强度与对稀缺的归因，这正是需要分人群估计的原因。
+
+\subsubsection{支付意愿测度与区间删失生存分析}
+
+支付意愿的经典测度方法包括价格敏感度测量与选择实验。Gabor和Granger\upcite{gabor1966}提出的价格敏感度测量通过购买意愿的价格阈值识别可接受价格区间；Louviere、Hensher和Swait\upcite{louviere2000}系统总结了选择实验与陈述偏好方法的设计与估计。直接询问“最高愿意支付多少”容易受到策略性回答与锚定效应影响，阶梯式选择则让受访者在具体价位上作出取舍，但由此得到的是一个区间而非精确数值。若把“首次拒绝”之后的价位视为未观测，个体支付意愿便落入区间删失数据范畴：只知道它位于两个相邻报价之间，或低于最低报价、高于最高报价。
+
+区间删失数据的统计处理已有成熟工具。Turnbull\upcite{turnbull1976}提出了任意分组、删失与截断数据下经验分布函数的非参数极大似然估计，其EM算法至今仍是区间删失数据描述性分析的基准；Buckley和James\upcite{buckley1979}给出了删失回归的迭代估计方法；Kalbfleisch和Prentice\upcite{kalbfleisch2002}与Lancaster\upcite{lancaster1990}系统整理了生存模型的参数与非参数方法。在加速失效时间模型方面，Wei\upcite{wei1992}论证了AFT模型作为Cox模型替代方案的解释价值，Han和Hausman\upcite{han1990}给出了灵活参数估计与模型选择方法；Lindsey和Ryan\upcite{lindsey1998}专门综述了区间删失数据的参数与非参数方法，指出忽略区间性质会导致效应估计的偏误。将这一框架用于支付意愿研究，可以将价格阶梯上的删失结构显式写入似然，并得到可解释的乘性效应与分位数。
+
+\subsubsection{研究评述与本文定位}
+
+已有研究为本文提供了三方面基础：票务定价文献说明了余票与价格调整的经营逻辑，稀缺与公平文献揭示了消费者反应的心理机制，生存分析文献提供了处理区间删失观测的统计工具。仍有三点值得推进。第一，多数票务定价研究使用成交价格或转售数据，余票压力是结果而非被操纵的情境，难以分离“余票数量”与“场次热度”“座位质量”等因素的影响；第二，支付意愿研究多报告均值或中位数，较少同时处理左删失、区间删失与右删失，也较少比较不同分布假设对定价结论的影响；第三，收益管理模型多从需求曲线出发推导最优价格，缺少由个体阈值分布直接生成的分场景溢价表。下文分别以随机分配余票压力的情景实验、统一纳入三类删失的区间删失模型与需求库存比约束下的最优溢价测算回应这三点。
+
+\section{方案设计：让余票压力可感可测}
+
+\subsection{调查对象与调查范围}
+
+本文的调查对象为近12个月内有过演唱会购票或观演经历、或具有明确购票意愿的消费者。选择这一群体，是因为他们对C位与次位的座位差异、票面价区间以及余票页面提示有直接体验，能够在情景中作出相对真实的取舍。调查范围覆盖一线、新一线、二线以及三线及以下城市，年龄覆盖18岁以下至55岁及以上，职业与收入不作为筛选条件。考虑到演唱会购票决策高度依赖线上票务平台，正式调查通过问卷星平台在线投放，问卷以手机端适配方式呈现，座位图与价格阶梯在同一页面内完整显示，避免跨页带来的记忆负担。
+
+为使不同受访者面对的情境具有可比性，问卷统一设定演出类型为大型体育馆演唱会，C位票面价为680元，次位票面价为480元，座位图采用俯视示意，舞台位于上方，C位区域紧邻舞台中央，次位区域位于C位后方与两侧。问卷不出现具体艺人、场馆与城市名称，以减少粉丝偏好与场馆熟悉度对选择的干扰。受访者在阅读座位图与余票提示后进入选择环节，整个作答过程不提供倒计时，也不设置强制选择，以降低时间压力造成的策略性回答。
+
+\subsection{抽样设计与样本量确定}
+
+研究采用分层配额抽样与情景随机分配相结合的方式。首先按性别、年龄、城市层级与观演频率设置配额，使样本在主要人口学维度上不过度集中于单一群体；随后将问卷链接随机分为三组，分别对应余票较多、余票适中与余票紧张三种情景，每组配额500份。三组为相互独立的横截面样本，同一受访者只回答一种情景，以避免同一被试在不同余票提示下反复选择所产生的需求效应、锚定效应与疲劳效应。配额与情景随机分配在问卷星后台完成，调研员无法预知情景区组别，从而减少选择性投放。
+
+样本量的确定综合考虑估计精度、分组比较与模型参数三方面要求。若以总体比例估计为参照，在95\%置信水平下允许的最大绝对误差为$e$，所需样本量为
+\begin{equation}
+n=\frac{z_{1-\alpha/2}^{2}\,p(1-p)}{e^{2}},
+\label{eq:samplesize}
+\end{equation}
+其中$z_{1-\alpha/2}$为标准正态分布的双侧分位点，$\alpha$为显著性水平，$p$为待估比例。取$\alpha=0.05$、$p=0.5$（方差最大情形），要使单组抽样误差不超过4.4\%，由式~\eqref{eq:samplesize}得$n\approx496$，故每组取500份，三组共1500份。分组分析上，每组500份在余票压力与价格敏感度得分的$3\times5$交叉单元中平均约有100份，可支持单元层面的右删失比例描述；模型估计上，主模型含24个待估参数，平均每个参数对应约62.5个观测。
+
+\subsection{情景实验与问卷设计}
+
+问卷由五部分构成。第一部分收集性别、年龄与常住城市层级，用于描述样本构成并作为控制变量；第二部分测量购票习惯与态度，包括购票前的比价习惯、为更好座位多付费的意愿、过去12个月的观演次数、对C位余票数量的感知与对C位很快售空的预期，均采用五级量表；第三部分给出情景与可视化座位图，请受访者在“购买C位”“购买次位”“放弃观看”之间作出初始选择；第四部分根据初始选择进入相应的价格阶梯，直到出现第一次转折；第五部分为放弃观看的原因与开放题，用于补充解释与质性佐证。
+
+情景操纵通过座位图中C位区域的着色比例与文字提示共同实现。余票较多组显示C位区域约七成可售、文字提示“余票充足”；余票适中组显示约四成可售、提示“余票适中”；余票紧张组显示约一成可售、提示“即将售罄”。三组的座位结构、票面价、演出类型与提示语位置保持一致，仅余票数量与对应提示不同，以确保组间差异可归因于余票压力。为检验操纵是否被受访者感知，问卷在情景呈现后设置余票数量感知与预期售空两道题，前者原始编码为1表示“很少”、5表示“很多”，分析时反向计分为“感知稀缺”，数值越大表示越觉得C位余票紧张；后者测量对售空速度的判断，两者分别对应稀缺的数量与时间维度。
+
+价格阶梯采用围绕680元票面价的双向设计。选择C位的受访者进入涨价阶梯，依次面对740元、800元、860元与920元四个报价（对应相对票面价的$+8.82$\%至$+35.29$\%），全部接受者记为右删失；选择次位的受访者进入降价阶梯，依次面对620元、560元、500元、440元与380元五个报价（对应$-8.82$\%至$-44.12$\%），全部不接受者记为左删失。两条阶梯均在出现第一次转折时终止：涨价阶梯中回答“不接受”、降价阶梯中回答“接受”即停止。选择放弃观看的受访者回答放弃原因题：若原因为“C位溢价太高，次位我又不想坐”，则进入同一降价阶梯；若原因为“我认为票价整体太贵”，则直接记为左删失。具体决策路径与观测类型的对应关系如\cref{fig:decision}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q1_00_interval_restore}
+\caption{溢价接受区间还原路径}
+\label{fig:decision}
+\end{figure}
+
+\subsection{变量定义与MAPR指标构建}
+
+设受访者$i$对C位座位的真实支付意愿（WTP）为$W_i^{*}$，单位为元。若$W_i^{*}$落入相邻两个报价之间，阶梯回答只能告诉我们它位于该区间内；若$W_i^{*}$高于最高报价或低于最低报价，则只能知道其下界或上界。为便于跨场景比较，本文以C位票面价$P_0=680$元为基准，定义最高可接受溢价率
+\begin{equation}
+\mathrm{MAPR}_i=\frac{W_i^{*}-P_0}{P_0}\times100\%.
+\label{eq:mapr}
+\end{equation}
+式中$\mathrm{MAPR}_i$表示个体$i$仍愿意购买C位时的最高溢价百分比，正值表示愿意支付高于票面的价格，负值表示只有在C位折价时才愿意购买。式~\eqref{eq:mapr}将支付意愿的测度转换为相对价格尺度，使不同票面价的场次之间具有可比性，也使“溢价多少而不流失”与平台定价语言直接对应。
+
+记阶梯回答给出的下界与上界分别为$L_i$与$U_i$（单位：元），则三类观测可统一写为
+\begin{equation}
+\left(L_i,U_i\right]=
+\begin{cases}
+\left(-\infty,\,380\right], & \text{左删失（全部降价仍不接受）},\\[2pt]
+\left(l_i,\,u_i\right], & \text{区间删失（首次转折发生在相邻报价之间）},\\[2pt]
+\left(920,\,+\infty\right), & \text{右删失（接受最高报价920元）}.
+\end{cases}
+\label{eq:censor}
+\end{equation}
+其中$l_i$与$u_i$为阶梯上相邻的两个报价，满足$l_i<u_i$。相应地，MAPR的观测区间为$\left((L_i-P_0)/P_0\times100\%,\,(U_i-P_0)/P_0\times100\%\right]$，左删失对应$\mathrm{MAPR}_i\le-44.12\%$，右删失对应$\mathrm{MAPR}_i>35.29\%$。将$W_i^{*}$视为生存时间，事件“不再购买C位”在价格维度上发生的时点即为$W_i^{*}$，生存函数
+\begin{equation}
+S(t)=\Pr\left(W_i^{*}>t\right)=\Pr\left(\mathrm{MAPR}_i>\frac{t-P_0}{P_0}\times100\%\right)
+\label{eq:survival}
+\end{equation}
+表示报价为$t$元时受访者仍愿意购买C位的概率。式~\eqref{eq:survival}把溢价接受度与接受概率联系起来：给定任一报价，生存函数的值就是该报价下的C位接受概率，其互补事件为放弃C位的概率。
+
+模型的解释变量分为四组：情景变量为余票压力的两个虚拟变量$S2_i$与$S3_i$，分别表示余票适中与余票紧张，余票较多为参照组；消费者特征为价格敏感度、C位偏好、观演频率（五个序次等级）以及感知稀缺与预期售空；控制变量为性别、年龄组与城市层级。为便于解释系数与构造交互项，连续型变量在建模前均按全样本均值中心化，虚拟变量保持0—1编码，各变量的题项来源与编码见\cref{tab:vars}。
+
+\begin{table}[H]
+\centering
+\caption{变量定义与编码}
+\label{tab:vars}
+\zihao{-5}
+\begin{tabularx}{\textwidth}{M{24mm}M{14mm}L}
+\toprule
+变量 & 符号 & 定义与编码 \\
+\midrule
+余票压力 & $S_i$ & 1=余票多，2=余票适中，3=余票紧张；模型中拆为$S2_i$、$S3_i$两个虚拟变量 \\
+价格敏感度 & $P_i$ & Q4“购票前会在多个平台比价”，1=非常不同意至5=非常同意 \\
+C位偏好 & $C_i$ & Q5“愿为更好的座位多付钱”，1—5分 \\
+观演频率 & $F_i$ & Q6过去12个月观演次数，0=0次，1=1—2次，2=3—5次，3=6—10次，4=11次及以上 \\
+感知稀缺 & $Q7_i$ & Q7“C位剩余数量”反向计分，1=不稀缺至5=很稀缺 \\
+预期售空 & $Q8_i$ & Q8“C位很快会售空”，1=很不同意至5=很同意 \\
+性别 & — & 女性=1，男性=0 \\
+年龄 & — & 参照组为18—24岁，另设18岁以下、25—34岁、35—44岁、45—54岁、55岁及以上 \\
+城市层级 & — & 参照组为三线及以下，另设二线、新一线、一线 \\
+MAPR & $\mathrm{MAPR}_i$ & 由式~\eqref{eq:mapr}计算，左删失上限为$-44.12$\%、右删失下界为35.29\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{预调研与问卷修正}
+
+正式调查前，研究在较小范围内开展了预调研，重点检验三方面内容：座位图能否让受访者迅速定位C位与次位、余票提示是否被理解为数量信息、价格阶梯的长度是否造成疲劳。预调研暴露出两个问题并在正式问卷中作了修改。其一是涨价阶梯顶端原设980元报价，几乎没有受访者能够到达该价位，该题在逻辑跳转中实际不可达；正式问卷因此将上限截止于920元，并把“接受920元”定义为右删失，使最高可观测溢价与市场实际报价区间相匹配。其二是初始放弃观看的受访者并不都具有相同的价格含义，部分人因“C位溢价太高”但在C位降价后仍可能购买，部分人则认为“整体票价太贵”而不会在任何价位购买C位；正式问卷据此在放弃原因题设置分流，仅对前者继续询问降价阶梯，对后者直接记为左删失，避免把两类不同的经济含义混为一谈。
+
+\section{数据之基：调查实施与质量控制}
+
+\subsection{数据收集与组织过程}
+
+正式调查通过问卷星平台按三组情景分别生成链接，由调研员在高校、演出爱好者社群与票务讨论区等渠道分发，并在后台限定每组配额为500份，配额满额后自动停止收集该组。为避免同一受访者重复作答，问卷设置IP限制与设备指纹校验；后台记录每份问卷的提交时间、作答时长与跳转路径，跳转路径与问卷逻辑不匹配的记录在导出时被剔除。最终三组各回收500份，合计1500份有效问卷。样本平均作答时长96.24秒，中位数为94秒；稳健性检验以60秒为界剔除225份快答样本（占15.0\%）重新估计模型。
+
+数据导出后按四步清理：核对版本编码与情景标签，确保三组编号与余票提示一一对应；检查价格阶梯的跳转逻辑，C位路径中未出现“接受—不接受—接受”这类非单调序列；将阶梯回答还原为$W_i$的下界与上界并判定删失类型；开放题文本仅作辅助阅读，未纳入定量分析。
+
+\subsection{样本构成与基本情况}
+
+\cref{fig:sample}给出有效样本的构成。样本以18—34岁（71.7\%）和轻度观演者为主，女性占51.9\%，城市层级自三线及以下（34.5\%）至一线（16.3\%）均有覆盖，并保留了少量高频观众用于异质性分析。
+
+购票态度如\cref{fig:attitude}所示：比价习惯与C位偏好均值分别为3.02与2.96，立场较为分散；预期售空均值3.59高于感知稀缺的3.05，说明受访者总体认为C位售空较快。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{q0_02_sample_profile}
+\caption{样本构成}
+\label{fig:sample}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{q0_03_price_attitude}
+\caption{购票态度分布}
+\label{fig:attitude}
+\end{figure}
+
+\subsection{情景操纵检验与组间均衡性检验}
+
+情景操纵检验考察三组受访者的感知稀缺是否随余票提示发生预期变化。\cref{tab:manip}显示，感知稀缺在余票较多、适中、紧张三组的均值依次为2.02、3.00与4.14，$F=902.42$，$\eta^2=0.547$；预期售空的组间差异同样显著，但效应量较小（$\eta^2=0.261$）。两两比较经Holm校正后均显著，感知稀缺的效应量明显大于预期售空，说明座位图与文字提示主要作用于“数量”判断，符合操纵意图。
+
+组间均衡性检验用于确认三组在进入情景前的特征不存在系统性差异。\cref{tab:balance}报告了分类变量的卡方检验与序次变量的方差分析结果：性别、年龄与城市层级的卡方检验均未拒绝独立性假设，最小期望频数均大于16；比价习惯与观演频率的组间差异可忽略；愿为更好座位多付的得分存在边际差异（$F=3.17$，$p=0.042$），但效应量仅$\eta^2=0.004$，且该变量已作为控制变量与交互项来源纳入后续模型。三组在进入情景前的特征基本均衡。
+
+\begin{table}[H]
+\centering
+\caption{情景操纵检验结果}
+\label{tab:manip}
+\begin{tabular}{lccccccc}
+\toprule
+变量 & 余票多 & 余票适中 & 余票紧张 & $F$值 & $p$值 & $\eta^2$ & Spearman $\rho$ \\
+\midrule
+感知稀缺（Q7反向） & 2.02（0.82） & 3.00（0.81） & 4.14（0.75） & 902.42 & $<0.001$ & 0.547 & 0.746 \\
+预期售空（Q8） & 2.91（0.97） & 3.62（0.95） & 4.23（0.80） & 263.92 & $<0.001$ & 0.261 & 0.512 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{组间均衡性检验}
+\label{tab:balance}
+\begin{tabular}{llccc}
+\toprule
+变量 & 检验方法 & 统计量 & $p$值 & 效应量 \\
+\midrule
+性别 & 卡方检验 & $\chi^2=2.73$（$df=2$） & 0.256 & Cramér's $V=0.043$ \\
+年龄 & 卡方检验 & $\chi^2=7.28$（$df=10$） & 0.699 & Cramér's $V=0.049$ \\
+城市层级 & 卡方检验 & $\chi^2=6.57$（$df=6$） & 0.362 & Cramér's $V=0.047$ \\
+比价习惯 & 单因素方差分析 & $F=0.16$ & 0.848 & $\eta^2<0.001$ \\
+愿为更好座位多付 & 单因素方差分析 & $F=3.17$ & 0.042 & $\eta^2=0.004$ \\
+观演频率 & 单因素方差分析 & $F=0.53$ & 0.587 & $\eta^2=0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{信度、效度与多重共线性检验}
+
+问卷的核心解释变量均为单题项测量，分别刻画比价习惯、C位偏好、观演频率、感知稀缺与预期售空五个不同构念，不构成同质量表。内容效度上，题项表述来自预调研认知访谈与既有文献对价格敏感度、座位偏好和感知稀缺的界定，题项与构念的对应关系见\cref{tab:vars}。共同方法偏差方面，对四个态度题项作未旋转主成分分析，第一主成分解释的方差比例为42.65\%，低于50\%的常用标准。效标关联上，感知稀缺随情景操纵呈强单调变化（$\rho=0.746$），预期售空的变化方向一致，坐席选择与阶梯回答也按理论方向随这些变量变化。
+
+多重共线性通过方差膨胀因子（VIF）诊断，$\mathrm{VIF}_j=1/(1-R_j^{2})$，其中$R_j^{2}$为将其余解释变量对第$j$个变量回归所得的决定系数。主模型的最大VIF为3.27（感知稀缺），无交互项模型与仅感知模型的最大VIF分别为3.26与2.01，各设定均远低于常用阈值5，中心化后的变量与交互项之间不存在严重共线。
+
+\section{初识图景：余票压力下的选择轮廓}
+
+\subsection{初始选择：余票提示下的座位去向}
+
+初始选择在三组之间差异明显。\cref{tab:initial}显示，余票较多时选择C位的比例为39.6\%，余票紧张时升至67.4\%，提高27.8个百分点；放弃观看的比例由14.4\%降至6.4\%。在C位票面价并未改变的情况下，这27.8个百分点完全来自余票提示，说明余票数量不仅是价格信息，也是座位价值与机会成本的信号。不过，这一选择只反映受访者在680元上的取舍，愿意为C位多付多少仍需由后续价格阶梯还原。
+
+\begin{table}[H]
+\centering
+\caption{不同余票压力下的初始选择}
+\label{tab:initial}
+\begin{tabular}{lccccc}
+\toprule
+组别 & $n$ & 购买C位 & 购买次位 & 放弃观看 & C位选择占比（\%） \\
+\midrule
+余票较多 & 500 & 198 & 230 & 72 & 39.6 \\
+余票适中 & 500 & 281 & 170 & 49 & 56.2 \\
+余票紧张 & 500 & 337 & 131 & 32 & 67.4 \\
+\midrule
+合计 & 1500 & 816 & 531 & 153 & 54.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{不同余票压力下的选择路径与删失结构}
+
+阶梯回答把每位受访者的支付意愿压缩为一个区间或一个单侧边界，删失结构如\cref{fig:censor}所示。全样本以区间删失为主（75.53\%），右删失占17.80\%，左删失仅6.67\%。从余票较多到紧张，右删失比例由10.0\%升至26.0\%，左删失比例由10.4\%降至3.0\%。左删失意味着即使C位降至380元仍不愿购买，多集中在认为整体票价太贵的放弃者与部分次位偏好者；右删失意味着愿意支付920元以上，这部分受访者在余票紧张组明显增多。
+
+左删失比例随余票压力下降，说明余票紧张既抬高了原有C位购买者的出价上限，也把一部分原本只在折价时考虑C位的受访者拉回了C位选择；右删失的同步上升则意味着，若只对区间样本建模，会低估余票压力的效应。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{q1_02_censoring_structure}
+\caption{不同余票压力下的删失结构}
+\label{fig:censor}
+\end{figure}
+
+\subsection{基于Turnbull估计的溢价接受分布}
+
+Turnbull估计在不对分布形态作参数假设的前提下，最大化观测区间对应的概率质量。将MAPR的取值离散化为有限个支撑点$s_1<s_2<\cdots<s_m$，记第$i$个观测对应的支撑点集合为$A_i$：区间删失对应$A_i=\{j:\,s_j\in(l_i,u_i]\}$，左删失对应$A_i=\{j:\,s_j\le U_i\}$，右删失对应$A_i=\{j:\,s_j>L_i\}$。概率质量$p_j=\Pr(\mathrm{MAPR}=s_j)$的似然为
+\begin{equation}
+L(p)=\prod_{i=1}^{n}\sum_{j\in A_i}p_j,\qquad \sum_{j=1}^{m}p_j=1,\quad p_j\ge0.
+\label{eq:turnbull}
+\end{equation}
+式~\eqref{eq:turnbull}用EM算法迭代求解，以相邻两次概率质量的最大绝对差小于$10^{-10}$为收敛标准。得到支撑点质量后，生存函数与分位数分别由
+\begin{equation}
+S(t)=1-\sum_{j:\,s_j\le t}p_j,\qquad Q(q)=\min\left\{s_j:\,\sum_{k\le j}p_k\ge q\right\}
+\label{eq:turnbullq}
+\end{equation}
+计算，其中$q\in[0,1]$为分位水平。若某分位点落在右删失尾部以致$\sum_{k\le j}p_k$始终达不到$q$，则以最高观测支撑点作为该分位点的下界并标注右删失。
+
+\cref{tab:turnbull}与\cref{fig:turnbull}报告了Turnbull估计结果。中位MAPR由余票较多时的0\%（680元）升至适中时的8.82\%与紧张时的17.65\%（800元），紧张组的P75达到右删失边界35.29\%（920元）。各分位点随余票压力整体右移，高端上移更多：票面价680元处的生存概率由0.396升至0.674，920元处由0.100升至0.260，与右删失比例上升相互印证。
+
+\begin{table}[H]
+\centering
+\caption{Turnbull估计的MAPR分位数}
+\label{tab:turnbull}
+\begin{tabular}{lccccccc}
+\toprule
+\multirow{2}{*}{组别} & \multirow{2}{*}{$n$} & \multicolumn{2}{c}{P25} & \multicolumn{2}{c}{P50} & \multicolumn{2}{c}{P75} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ &  & MAPR（\%） & WTP（元） & MAPR（\%） & WTP（元） & MAPR（\%） & WTP（元） \\
+\midrule
+余票较多 & 500 & $-26.47$ & 500 & 0.00 & 680 & 17.65 & 800 \\
+余票适中 & 500 & $-17.65$ & 560 & 8.82 & 740 & 26.47 & 860 \\
+余票紧张 & 500 & 0.00 & 680 & 17.65 & 800 & 35.29 & 920 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{q1_01_turnbull_curves}
+\caption{不同余票压力下的Turnbull生存曲线}
+\label{fig:turnbull}
+\end{figure}
+
+\subsection{关键变量相关性分析}
+
+关键变量的Spearman相关系数矩阵如\cref{fig:corr}所示。余票压力与感知稀缺、预期售空的相关系数分别为0.746与0.512，感知稀缺与预期售空为0.710，三者相关较高但并非同一指标；价格敏感度、C位偏好、观演频率与其余变量的相关系数绝对值均不超过0.09，在情景组间近似独立。情景操纵改变了受访者的稀缺判断，而价格敏感度与座位偏好未随情景漂移，适合作为解释变量与交互项来源。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{q0_01_correlation_heatmap}
+\caption{关键变量的Spearman相关系数矩阵}
+\label{fig:corr}
+\end{figure}
+
+\section{探寻机理：谁愿意为“C位”买单}
+
+\subsection{研究假设与模型设定}
+
+前文的删失结构与Turnbull曲线描述了溢价接受阈值在不同余票压力下的分布差异，但要回答“谁更愿意为C位买单”以及“余票压力的作用是否因人群而异”，需要把情景变量、消费者特征与阈值放在同一模型中。结合第1.5节的文献线索，本文提出四项待检验假设。H1：余票压力越大，消费者的C位溢价接受阈值越高；H2：价格敏感度越高，C位溢价接受阈值越低；H3：C位偏好越强、观演频率越高，C位溢价接受阈值越高；H4：余票压力对阈值的影响随价格敏感度、C位偏好与观演频率变化，即在模型中加入情景与消费者特征的交互项后，交互项具有联合解释力。
+
+由于观测到的MAPR是区间而非点值，直接对区间中点作普通最小二乘会同时引入删失偏误与异方差，本文采用区间删失加速失效时间模型。设个体$i$的对数支付意愿为
+\begin{equation}
+\ln W_i^{*}=\mu_i+\sigma\varepsilon_i,\qquad \mu_i=\bm{x}_i^{\top}\bm{\beta},
+\label{eq:aft}
+\end{equation}
+其中$\bm{x}_i$为包含常数项、情景虚拟变量$S2_i$与$S3_i$、中心化后的价格敏感度$P_i$、C位偏好$C_i$、观演频率$F_i$、感知稀缺$Q7_i$、预期售空$Q8_i$、人口学虚拟变量以及六个交互项（$S2_iP_i$、$S3_iP_i$、$S2_iC_i$、$S3_iC_i$、$S2_iF_i$、$S3_iF_i$）的设计向量，$\bm{\beta}$为对应的系数向量，$\sigma>0$为尺度参数，$\varepsilon_i$为误差项。当$\varepsilon_i$服从标准正态分布时，$W_i^{*}$服从对数正态分布；当$\varepsilon_i$服从标准极值分布（分布函数$F_{\varepsilon}(z)=1-\exp(-e^{z})$）时，$W_i^{*}$服从Weibull分布。两种分布下$W_i^{*}$的分位数与生存函数分别为
+\begin{align}
+Q_W(q)&=\begin{cases}
+\exp\left(\mu_i+\sigma\Phi^{-1}(q)\right), & \text{对数正态},\\[3pt]
+\exp\left(\mu_i\right)\left[-\ln(1-q)\right]^{\sigma}, & \text{Weibull},
+\end{cases}
+\label{eq:aftq}\\[4pt]
+S_W(t)&=\begin{cases}
+1-\Phi\left(\dfrac{\ln t-\mu_i}{\sigma}\right), & \text{对数正态},\\[6pt]
+\exp\left[-\exp\left(\dfrac{\ln t-\mu_i}{\sigma}\right)\right], & \text{Weibull},
+\end{cases}
+\label{eq:afts}
+\end{align}
+其中$q\in(0,1)$为分位水平，$\Phi(\cdot)$与$\Phi^{-1}(\cdot)$分别为标准正态分布函数与分位函数。式~\eqref{eq:aftq}与式~\eqref{eq:afts}表明，AFT模型中的$\bm{\beta}$是对数尺度上的位移参数：$S2_i$的系数$\beta_1$表示余票适中相对余票较多使所有分位点乘以$\exp(\beta_1)$，故$\exp(\beta_k)$被称为时间比（time ratio），可直接读作支付意愿的乘性变化比例。
+
+将式~\eqref{eq:censor}的观测区间代入似然。记$\mathcal{I}$、$\mathcal{L}$与$\mathcal{R}$分别为区间删失、左删失与右删失的观测集合，$F_0(\cdot)$为$\varepsilon_i$的分布函数，则对数似然为
+\begin{equation}
+\begin{aligned}
+\ell(\bm{\beta},\sigma)={}&\sum_{i\in\mathcal{I}}\ln\left[F_0\left(\frac{\ln u_i-\mu_i}{\sigma}\right)-F_0\left(\frac{\ln l_i-\mu_i}{\sigma}\right)\right]\\
+&+\sum_{i\in\mathcal{L}}\ln F_0\left(\frac{\ln u_i-\mu_i}{\sigma}\right)
++\sum_{i\in\mathcal{R}}\ln\left[1-F_0\left(\frac{\ln l_i-\mu_i}{\sigma}\right)\right].
+\end{aligned}
+\label{eq:lik}
+\end{equation}
+式~\eqref{eq:lik}对$\bm{\beta}$与$\ln\sigma$用L-BFGS-B算法极大化，初始值由区间中点对设计矩阵的最小二乘回归给出，协方差矩阵由观测信息矩阵的逆（数值Hessian）估计。参数不确定性通过参数自助法刻画：从渐近正态分布$\mathcal{N}(\hat{\bm{\theta}},\hat{\Sigma})$（$\hat{\bm{\theta}}=(\hat{\bm{\beta}}^{\top},\ln\hat{\sigma})^{\top}$）中抽取3000组参数，对每组参数计算目标分位数或预测概率，取2.5\%与97.5\%分位点作为95\%置信区间。这一百分位法保留了区间删失似然的不对称性。
+
+模型比较使用AIC与BIC，取值越小拟合越优。平均边际效应（AME）衡量解释变量变动一个单位时中位MAPR的平均变化，对连续变量$X_m$令$X_{m,i}^{\prime}=X_{m,i}+1$而其余变量不变，有
+\begin{equation}
+\mathrm{AME}_m=\frac{1}{n}\sum_{i=1}^{n}\frac{Q_{0.5}\left(\bm{x}_i^{\prime}\right)-Q_{0.5}\left(\bm{x}_i\right)}{P_0}\times100,
+\label{eq:ame}
+\end{equation}
+其中$Q_{0.5}(\cdot)$为式~\eqref{eq:aftq}给出的中位支付意愿，$P_0=680$元。情景虚拟变量的AME通过把所有个体的情景变量反事实设定为相应组别后取平均得到，其含义是从参照组切换到目标组时中位MAPR的平均百分点变化；二分类变量的AME按0—1切换计算。
+
+\subsection{区间删失AFT模型估计与分布选择}
+
+两种分布假设下的模型均收敛。对数正态模型的对数似然为$-2998.74$，AIC为6045.48，BIC为6172.99，尺度参数$\sigma$为0.238；Weibull模型的对数似然为$-3031.56$，AIC为6111.13，BIC为6238.64，$\sigma$为0.210。两者的待估参数个数均为24，对数正态的AIC与BIC均低约65.7，信息准则一致支持对数正态；结合\cref{fig:turnbull}中高价段生存曲线缓慢下降的形态，对数正态的厚尾设定更贴合样本。主模型因此选用对数正态分布，Weibull分布用于后续稳健性与定价敏感性对照。
+
+\subsection{余票压力与价格敏感度的主效应}
+
+\cref{tab:coef}给出主模型估计。余票适中与紧张的时间比分别为1.063与1.184，对应C位支付意愿提高6.3\%与18.4\%；价格敏感度的时间比为0.898，每提高1分支付意愿下降10.2\%；C位偏好与观演频率的时间比分别为1.128与1.064。H1至H3均得到支持。
+
+感知稀缺与预期售空的时间比为1.005与1.002，均不显著：两者的组间差异已被情景虚拟变量吸收，剩余变异主要反映同一情景内的个体解读差异，情景操纵与感知稀缺的关系见第5.5节。
+
+人口学变量中，城市层级呈现清晰梯度：以三线及以下为参照，新一线与一线的时间比分别为1.077与1.124，对应支付意愿高7.7\%与12.4\%，二线不显著（$p=0.312$）。性别与各年龄组均不显著（所有$p>0.11$）。
+
+\begin{table}[H]
+\centering
+\caption{区间删失对数正态AFT模型估计结果}
+\label{tab:coef}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+变量 & 系数 & 标准误 & $z$值 & $p$值 & 时间比 [95\% CI] \\
+\midrule
+余票适中（$S2$） & 0.061 & 0.018 & 3.43 & 0.001 & 1.063 [1.026, 1.098] \\
+余票紧张（$S3$） & 0.169 & 0.024 & 7.16 & $<0.001$ & 1.184 [1.131, 1.241] \\
+价格敏感度（$P$） & $-0.107$ & 0.008 & $-13.53$ & $<0.001$ & 0.898 [0.885, 0.912] \\
+C位偏好（$C$） & 0.120 & 0.008 & 15.10 & $<0.001$ & 1.128 [1.110, 1.146] \\
+观演频率（$F$） & 0.062 & 0.010 & 6.24 & $<0.001$ & 1.064 [1.043, 1.084] \\
+感知稀缺（$Q7$） & 0.005 & 0.010 & 0.49 & 0.628 & 1.005 [0.985, 1.025] \\
+预期售空（$Q8$） & 0.002 & 0.009 & 0.18 & 0.854 & 1.002 [0.985, 1.019] \\
+女性 & 0.005 & 0.013 & 0.41 & 0.682 & 1.005 [0.980, 1.032] \\
+18岁以下 & 0.026 & 0.035 & 0.74 & 0.458 & 1.026 [0.959, 1.098] \\
+25—34岁 & $-0.012$ & 0.015 & $-0.77$ & 0.444 & 0.988 [0.959, 1.018] \\
+35—44岁 & 0.002 & 0.020 & 0.10 & 0.917 & 1.002 [0.963, 1.043] \\
+45—54岁 & 0.021 & 0.027 & 0.76 & 0.445 & 1.021 [0.968, 1.077] \\
+55岁及以上 & $-0.058$ & 0.037 & $-1.58$ & 0.113 & 0.943 [0.878, 1.014] \\
+二线城市 & 0.017 & 0.017 & 1.01 & 0.312 & 1.018 [0.984, 1.053] \\
+新一线城市 & 0.074 & 0.017 & 4.33 & $<0.001$ & 1.077 [1.041, 1.114] \\
+一线城市 & 0.117 & 0.020 & 5.94 & $<0.001$ & 1.124 [1.081, 1.168] \\
+余票适中×价格敏感度 & 0.009 & 0.011 & 0.78 & 0.434 & 1.009 [0.987, 1.031] \\
+余票紧张×价格敏感度 & 0.012 & 0.012 & 1.07 & 0.284 & 1.013 [0.990, 1.036] \\
+余票适中×C位偏好 & $-0.003$ & 0.011 & $-0.28$ & 0.782 & 0.997 [0.975, 1.019] \\
+余票紧张×C位偏好 & $-0.015$ & 0.011 & $-1.33$ & 0.185 & 0.985 [0.963, 1.007] \\
+余票适中×观演频率 & 0.015 & 0.014 & 1.10 & 0.273 & 1.016 [0.988, 1.044] \\
+余票紧张×观演频率 & $-0.005$ & 0.014 & $-0.33$ & 0.740 & 0.995 [0.968, 1.023] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\cref{tab:ame}把系数转换为中位MAPR的平均百分点变化：余票紧张与适中的AME分别为17.04与5.94个百分点，价格敏感度每提高1分下降9.88个百分点，C位偏好与观演频率分别上升12.54与7.00个百分点。价格敏感度从1分升至5分的累计差异约39.5个百分点，是余票紧张效应的两倍以上，说明消费者自身价格敏感度对溢价的约束强于余票压力。
+
+\begin{table}[H]
+\centering
+\caption{主模型平均边际效应}
+\label{tab:ame}
+\begin{tabular}{lccc}
+\toprule
+变量变化 & 平均边际效应 & 95\%置信区间下限 & 95\%置信区间上限 \\
+\midrule
+余票适中（相对余票较多） & 5.937 & 2.339 & 9.633 \\
+余票紧张（相对余票较多） & 17.039 & 12.073 & 22.257 \\
+价格敏感度 $+1$分 & $-9.879$ & $-10.815$ & $-8.968$ \\
+C位偏好 $+1$分 & 12.544 & 11.467 & 13.685 \\
+观演频率 $+1$等级 & 6.996 & 5.742 & 8.265 \\
+感知稀缺 $+1$分 & 0.503 & $-1.544$ & 2.610 \\
+预期售空 $+1$分 & 0.167 & $-1.572$ & 1.967 \\
+女性（相对男性） & 0.556 & $-2.046$ & 3.337 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{人群异质性与交互效应}
+
+从\cref{tab:coef}看，六个交互项均不显著，联合似然比检验统计量为5.14（自由度6，$p=0.526$），H4未获支持；对数尺度上余票压力对支付意愿的提升在各人群间近似同比例。
+
+交互项不显著，人群之间的阈值水平差异仍然明显。\cref{fig:het}按价格敏感度、C位偏好与观演频率展示了余票压力对中位MAPR的边际效应：余票紧张的效应在各人群间变化平缓，约在15.5—17.9个百分点之间；余票适中的效应随观演频率上升更明显，由0次组的3.36个百分点增至11次及以上组的11.30个百分点，后者约为前三倍，说明余票适中情境下的提价空间主要来自有观演经验的消费者。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{q2_02_heterogeneity_effects}
+\caption{余票压力边际效应的人群差异}
+\label{fig:het}
+\end{figure}
+
+\subsection{稳健性检验}
+
+稳健性检验从分布假设、作答质量、控制变量与模型设定四个方面展开，各替代模型的时间比见\cref{fig:rob}，拟合指标见\cref{tab:rob}。余票紧张的时间比落在1.167—1.193之间，价格敏感度为0.898—0.904，C位偏好与观演频率分别为1.110—1.128与1.046—1.065，方向与量级均与主模型一致。无交互项模型的AIC与BIC均低于主模型，与似然比检验一致，数据更支持主效应设定。仅感知模型中感知稀缺的时间比为1.052，解释力弱于情景操纵，也印证主模型中感知稀缺不显著源于与情景共享变异。
+
+\begin{table}[H]
+\centering
+\caption{稳健性检验：替代模型拟合指标}
+\label{tab:rob}
+\begin{tabular}{lccccc}
+\toprule
+模型 & $n$ & 对数似然 & AIC & BIC & $\sigma$ \\
+\midrule
+剔除快答样本 & 1275 & $-2536.98$ & 5121.95 & 5245.57 & 0.237 \\
+不含人口学控制 & 1500 & $-3023.87$ & 6077.74 & 6157.44 & 0.243 \\
+无交互项 & 1500 & $-3001.31$ & 6038.61 & 6134.25 & 0.239 \\
+仅感知模型 & 1500 & $-3027.76$ & 6093.53 & 6194.48 & 0.244 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{q2_03_robustness_scarcity}
+\caption{稳健性检验：余票压力时间比}
+\label{fig:rob}
+\end{figure}
+
+\section{量体裁衣：不同场景与人群的定价阈值}
+
+\subsection{MAPR分位数与置信区间估计}
+
+定价决策需要特定场景、特定人群的阈值。基于对数正态主模型，对余票压力三个水平与价格敏感度五个取值构造画像，\cref{fig:heatmap}按P25、P50与P75三个面板给出MAPR的分位数估计。图中数值为相对680元票面的百分比，负值表示该人群在C位折价时才会购买；价格敏感度2、3、4分三行分别对应低、中、高敏感三分位人群，下文按此称呼。
+
+阈值随余票压力上升、随价格敏感度下降。余票紧张时，中位MAPR由价格敏感度1分时的28.72\%降至5分时的$-11.89$\%，两者的95\%置信区间分别为[21.80,35.72]与[$-16.34,-7.21$]；余票较多时，1分人群的中位阈值为758元，5分人群仅494元，同一张C位票，低敏感人群的支付意愿比高敏感人群高出约五成。余票紧张、1分人群的P75为51.17\%（对应支付意愿1028元），是全部组合中的最高值；单一价格难以同时适配不同类型的消费者。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{q3_04_heatmap_quantiles}
+\caption{不同余票压力与价格敏感度下的MAPR分位数}
+\label{fig:heatmap}
+\end{figure}
+
+\subsection{右删失比例与尾部风险分析}
+
+右删失比例决定了阈值分布上端的可识别程度。\cref{fig:rightc}比较了情景层面的观测右删失比例与模型预测值，两者整体接近，预测值略高约2—2.6个百分点。按价格敏感度细分，余票紧张时1分人群的预测右删失概率达41.72\%，5分仅3.60\%，意味着低敏感、余票紧张人群中超过四成的支付意愿可能高于920元，其真实MAPR只能确定为大于35.29\%。
+
+该组的P75已超出最高报价，只能依赖对数正态分布的尾部外推。平台若计划把溢价定在35\%以上，需要借助更高价位的阶梯、拍卖或小流量试探补充信息；第7章将920元以上区域标注为外推区，并以Weibull分布作对照。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{q3_05_right_censoring}
+\caption{观测与预测右删失比例}
+\label{fig:rightc}
+\end{figure}
+
+\subsection{三维定价阈值曲面}
+
+\cref{fig:surface}把\cref{fig:heatmap}的结果置于余票压力、价格敏感度与MAPR三个维度上，三个面板分别对应P25、P50与P75，曲面由“余票较多—高敏感”的低值区向“余票紧张—低敏感”的高值区抬升。曲面与0\%平面的交线划分出正溢价区与折价区：余票较多时，中位阈值高于票面价的主要是价格敏感度1—2分人群；余票紧张时，1—3分人群的P50与全部人群的P75均高于票面价。交线随余票压力移动，分层定价的依据正来自这一变化。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{q3_06_3d_surface_panels}
+\caption{MAPR三维定价阈值曲面}
+\label{fig:surface}
+\end{figure}
+
+\section{权衡之道：接受概率、期望收益与最优溢价}
+
+\subsection{不同溢价水平下的C位接受概率}
+
+溢价接受阈值回答“愿意付多少”，接受概率回答“报这个价有多少人还愿意买”。由式~\eqref{eq:survival}与式~\eqref{eq:afts}，给定人群画像与报价$p$，C位接受概率为$S(p)=S_W(p)$；报价以相对680元的溢价率$\pi=(p/680-1)\times100\%$表示。\cref{fig:accept}给出三个价格敏感分位组在三种余票压力下的接受概率曲线：无溢价时，低敏感组的接受概率为50.2\%—74.6\%，高敏感组为18.6\%—44.7\%；溢价35.29\%（920元）时，两组分别降至10.3\%—27.2\%与1.5\%—8.1\%。同一溢价下不同人群的接受概率相差数倍，单一需求曲线无法概括。
+
+曲线随溢价上升而下降，低溢价区较陡，高溢价区趋缓，停留在高价位区间的主要是支付意愿很高的尾部人群。余票紧张的曲线整体高于余票较多，低敏感组在0\%与35.29\%溢价处的差距分别为24.4与16.9个百分点，与第6.2节的右删失分析一致：余票压力对高支付意愿群体的提升更明显。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{q4_07_acceptance_curves}
+\caption{C位接受概率曲线}
+\label{fig:accept}
+\end{figure}
+
+\subsection{库存与需求约束下的期望收入模拟}
+
+接受概率只描述了需求侧，平台的实际收入还取决于C位库存能否被填满。设某场次C位的潜在需求为$D$，可售库存为$Q$，定义需求库存比
+\begin{equation}
+\lambda=\frac{D}{Q},
+\label{eq:lambda}
+\end{equation}
+其中$\lambda$刻画单位库存所对应的潜在购买人数，$\lambda=1$表示潜在需求与库存恰好相等，$\lambda>1$表示需求超过库存、存在排队或候补，$\lambda<1$表示需求不足。给定报价$p$与接受概率$S(p)$，愿意成交的潜在需求为$DS(p)$，可成交的席位数受库存约束为$\min\{Q,DS(p)\}$，占库存的比例即满座率
+\begin{equation}
+\phi(p)=\min\left\{1,\;\lambda S(p)\right\}.
+\label{eq:fill}
+\end{equation}
+每席期望收入为票价与满座率的乘积：
+\begin{equation}
+R(p)=p\cdot\phi(p)=p\cdot\min\left\{1,\;\lambda S(p)\right\}.
+\label{eq:rev}
+\end{equation}
+式~\eqref{eq:rev}把价格效应与容量效应分开：需求足以填满库存时，$\phi(p)=1$，每提高1元票价收入增加1元，提价只受接受概率约束；库存无法填满时，$\phi(p)=\lambda S(p)$，收入为$p\lambda S(p)$，提价会因接受概率下降而损失成交量。基准报价680元下的每席期望收入为$R(680)=680\cdot\min\{1,\lambda S(680)\}$，最优报价为$p^{*}=\arg\max_{p\ge680}R(p)$，对应的最优溢价率为$\pi^{*}=(p^{*}/680-1)\times100\%$。
+
+由此可以得到最优报价的结构。若$\lambda S(680)\le1$，基准价下库存已经不能填满，在本文拟合参数范围内$pS(p)$于$p\ge680$单调不增（对数正态模型的风险率大于$\sigma=0.238$），提价只会减少收入，最优报价为680元。若$\lambda S(680)>1$，收入先沿$R(p)=p\lambda$随$p$线性上升，到$\lambda S(p)=1$的价位$p_{\lambda}$后满座率降至1以下，收入转为$pS(p)$并随$p$不增。因此最优报价由容量边界决定：
+\begin{equation}
+p^{*}=\max\left\{680,\;p_{\lambda}\right\},\qquad S\left(p_{\lambda}\right)=\frac{1}{\lambda},
+\label{eq:opt}
+\end{equation}
+等价地，$p_{\lambda}=Q_W\left(1-1/\lambda\right)$为支付意愿分布的$1-1/\lambda$分位点。式~\eqref{eq:opt}给出三条可操作的推论：当$\lambda=2$时，最优报价对应支付意愿的中位数，接受概率约为50\%；当$\lambda=3$时，对应支付意愿的三分之二分位，接受概率约为33.3\%；当$\lambda=4$时，对应四分位点P75，接受概率约为25\%。此时满座率为1，最优溢价率与每席期望收入的提升幅度相等，均等于$p_{\lambda}/680-1$。这一结论把“加多少价”转化为“在给定需求库存比下，把接受概率控制在什么水平”，与收益管理的容量分配逻辑一致\upcite{kimes1989,talluri}。
+
+\cref{fig:rev}展示了九个“余票压力×价格敏感分位”组合在五个需求库存比下的每席期望收入曲线。$\lambda=1$时所有曲线在680元处取得最大值；$\lambda=1.5$时仅余票紧张、低敏感组在718元附近出现峰值；$\lambda$升至2、3、4时峰值逐步右移，余票紧张组高于余票较多组。超过920元后曲线依赖模型外推，置信区间明显变宽。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{q4_09_revenue_curves}
+\caption{每席期望收入曲线}
+\label{fig:rev}
+\end{figure}
+
+\subsection{最优溢价测算与分布敏感性分析}
+
+\cref{tab:opt}报告$\lambda=2,3,4$时九个组合的最优溢价率，提价空间集中在余票紧张与低敏感人群：$\lambda=2$时仅余票紧张的低、中敏感组与余票适中的低敏感组具有正溢价，余票较多的低敏感组仅0.15\%；$\lambda=4$时低敏感组在三种余票压力下可达17.50\%、23.82\%与37.50\%，高敏感组即使余票紧张也只有13.68\%。这些溢价把接受概率设定在$1/\lambda$附近、满座率为1，故每席期望收入的提升幅度与溢价率相同。
+
+最优溢价同时取决于余票压力与价格敏感度：低敏感人群在三种余票压力下都有提价空间，余票紧张时约为余票较多的两倍；中敏感人群在余票较多时需$\lambda=4$才有正溢价；高敏感人群仅在余票紧张时空间较明显。与\cref{fig:heatmap}对照，最优报价大致落在对应人群的P50至P75之间，与式~\eqref{eq:opt}一致。
+
+\cref{tab:opt}中仅$\lambda=4$、余票紧张、低敏感组的最优报价935元超过最高观测价920元，以星号标注为外推；对应溢价率37.50\%的95\%置信区间为[31.18,43.82]，下限已接近920元，外推风险主要体现为上限的不确定性。
+
+\begin{table}[H]
+\centering
+\caption{不同需求库存比下的最优溢价率}
+\label{tab:opt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+需求库存比 $\lambda$ & 余票压力 & 低敏感（2分） & 中敏感（3分） & 高敏感（4分） \\
+\midrule
+\multirow{3}{*}{2} & 余票较多 & 0.15 & 0.00 & 0.00 \\
+ & 余票适中 & 5.44 & 0.00 & 0.00 \\
+ & 余票紧张 & 17.06 & 6.47 & 0.00 \\
+\midrule
+\multirow{3}{*}{3} & 余票较多 & 10.88 & 0.00 & 0.00 \\
+ & 余票适中 & 16.91 & 5.88 & 0.00 \\
+ & 余票紧张 & 29.71 & 17.94 & 7.35 \\
+\midrule
+\multirow{3}{*}{4} & 余票较多 & 17.50 & 5.59 & 0.00 \\
+ & 余票适中 & 23.82 & 12.21 & 1.62 \\
+ & 余票紧张 & 37.50$^{*}$ & 25.00 & 13.68 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\cref{tab:sens}把Weibull分布下的最优溢价与对数正态主模型并列。两者在多数组合上接近，方向、排序与“余票紧张—低敏感可提价、高敏感空间小”的结论一致；差异最大的是$\lambda=2$、余票适中、低敏感组（5.44\%对8.82\%），$\lambda=4$时差异收窄到0.2—2.0个百分点，最高报价组合的外推值935元与936元几乎相同。Weibull分布尾部更薄，在多数组合上给出的最优溢价略高。最优溢价的排序与量级对分布假设不敏感。
+
+\begin{table}[H]
+\centering
+\caption{最优溢价率的分布敏感性}
+\label{tab:sens}
+\begin{tabular}{ccccc}
+\toprule
+需求库存比 & 余票压力 & 价格敏感人群 & 对数正态 & Weibull \\
+\midrule
+\multirow{3}{*}{2} & 余票适中 & 低敏感 & 5.44 & 8.82 \\
+ & 余票紧张 & 低敏感 & 17.06 & 18.97 \\
+ & 余票紧张 & 中敏感 & 6.47 & 8.68 \\
+\midrule
+\multirow{3}{*}{3} & 余票较多 & 低敏感 & 10.88 & 13.53 \\
+ & 余票紧张 & 低敏感 & 29.71 & 31.03 \\
+ & 余票紧张 & 中敏感 & 17.94 & 19.85 \\
+\midrule
+\multirow{4}{*}{4} & 余票适中 & 低敏感 & 23.82 & 25.88 \\
+ & 余票紧张 & 低敏感 & 37.50 & 37.65 \\
+ & 余票紧张 & 中敏感 & 25.00 & 25.74 \\
+ & 余票紧张 & 高敏感 & 13.68 & 15.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{结论建议：在溢价与流失之间寻找平衡}
+
+\subsection{主要研究结论}
+
+本文以1500份情景实验样本为基础，用区间删失生存分析刻画了消费者对C位溢价的接受阈值，并把它与需求库存比结合，回答了余票压力下“对谁、何时、加多少”的问题。主要结论可以归纳为以下六条。
+
+第一，余票压力显著抬高C位溢价接受阈值。中位MAPR由余票较多时的0\%升至紧张时的17.65\%，右删失比例由10.0\%升至26.0\%，AFT时间比为1.184（\cref{tab:coef}），支持稀缺提升价值的判断\upcite{lynn1991,suri2007}；余票紧张为提价提供了需求基础，幅度须以阈值分布为界。
+
+第二，价格敏感度是更强的约束。价格敏感度每提高1分，支付意愿下降10.2\%，从1分到5分的累计差异约40个百分点，明显超过余票紧张带来的17个百分点；C位偏好与观演频率也稳定抬高阈值，一线与新一线城市高于三线及以下，性别与年龄不显著。识别“对谁加价”比判断“何时加价”更关键。
+
+第三，感知稀缺在控制情景后无增量解释力，但单独作用显著：仅感知模型中其时间比为1.052（$p<0.001$）。情景操纵部分通过感知稀缺影响支付意愿，平台更应关注余票提示本身的可信度与可感知性。
+
+第四，交互效应在对数尺度上不显著（联合检验$p=0.526$），但阈值在水平上分化明显：余票紧张时低敏感人群的中位MAPR为28.72\%，高敏感人群为$-11.89$\%（599元）。人群差异主要体现在基准阈值位置，平台应按人群设定价格水平，而非使用同一提价比例。
+
+第五，右删失形成可识别的尾部风险：低敏感、余票紧张组的预测右删失概率达41.72\%，超过35.29\%的溢价区间缺少足够价格点支撑，平台若要定在35\%以上，需要价格试探或拍卖机制补充信息。
+
+第六，容量约束下的最优溢价由需求库存比与阈值分布共同决定。$\lambda=1$时最优报价为680元；$\lambda>1$时最优报价为支付意愿分布的$1-1/\lambda$分位点，接受概率约$1/\lambda$，满座率为1，收入提升幅度与溢价率相同。$\lambda$越高、余票越紧张、价格敏感度越低，提价空间越大，其中$\lambda=4$、余票紧张的低敏感组可提价37.50\%，已属外推；Weibull分布下排序与方向不变。
+
+\subsection{对票务平台与主办方的定价建议}
+
+基于上述结论，本文从票务平台与主办方的经营决策角度提出四项建议。
+
+第一，建立“余票压力—需求库存比—价格敏感”三层定价规则，而不是按单一余票比例统一加价。平台可在余票紧张（C位可售比例低于约两成）且需求库存比不低于2时启用溢价，按人群价格敏感标签分层设价：低敏感人群可按$\lambda=2$、3、4分别设定约17\%、30\%、37.5\%的溢价上限；中敏感人群对应约6.5\%、18\%、25\%；高敏感人群在余票较多与适中时维持票面价，仅在余票紧张时给出不超过约14\%的溢价（\cref{tab:opt}）。余票较多时即使需求旺盛，也只在$\lambda\ge3$的低敏感人群中试探性提价，避免在需求尚未确认时透支价格信誉。
+
+第二，把价格敏感度作为可运营的分层标签，配套差异化产品而非单纯涨价。价格敏感度从1分到5分的累计差异可达40个百分点，平台可在用户授权范围内依据历史比价、退改签与候补行为构建分人群标签，对高敏感用户保留680元基准票与次位折扣选项，对低敏感用户提供C位优先购、选座权益或含周边服务的组合包，使溢价对应可感知的服务增量。对余票紧张时的高敏感人群，可通过候补队列与分时放票替代直接加价，减少价格不公平感\upcite{kahneman1986,xia2004}。
+
+第三，把余票信息披露做成可核查的服务承诺。情景操纵使感知稀缺从2.02升至4.14，稀缺感也确实转化为更高的支付意愿；消费者是否相信“即将售罄”，则取决于信息是否真实、口径是否一致。平台应公开余票统计口径、更新频率与锁票规则，避免以“仅剩少量”制造虚假紧张；在余票提示旁同步显示可售座位图与历史放票节奏，让消费者能够区分“真实余票减少”与“营销提示”。对余票紧张时的提价，应提前公示阶梯价格与适用条件，减少临时加价引发的公平性质疑\upcite{haws2006}。
+
+第四，把需求库存比纳入尾票调价的触发条件，并设置外推区间的决策规则。最优溢价取决于$\lambda$而非仅取决于余票比例，平台应结合候补人数、页面浏览量、历史转化率估计$\lambda$，当$\lambda<1.5$时维持票面价，当$\lambda$在2—4之间时按\cref{tab:opt}分档提价；当计算出的最优报价超过920元时，不应直接按模型外推定价，而应通过小流量试探、竞价候补或二级市场联动获取高价位的真实需求信息，并把溢价上限与退改规则一并公示。
+
+\subsection{对行业治理与消费者权益保护的启示}
+
+从行业治理角度看，余票压力下的动态定价需要规则约束，否则容易演变为“临期跳价”与信息不透明。监管部门与行业协会可在三方面着力。其一是要求票务平台公示动态定价规则，包括余票统计口径、调价触发条件、单场上调幅度上限与调价频率，对同一场次同一座位设置日度或场次累计涨幅上限，防止以余票紧张为由频繁跳价。其二是规范余票提示与座位图展示，禁止使用无法核验的“仅剩X张”“即将售罄”等模糊表述，要求余票数据与可售座位图一致，并说明锁票、退票回流与候补转售的库存变化，减少“虚假稀缺”对消费者判断的干扰。其三是关注价格敏感群体的可负担性，要求平台保留一定比例的票面价票或设置学生、低收入群体的优惠配额，对候补与退票回流的票源设置平价释放规则，避免余票紧张时的溢价全部由价格敏感消费者承担。
+
+从消费者权益保护角度看，高敏感消费者在余票紧张时的中位阈值仍低于票面价（$-11.89$\%），在其身上实施溢价会迅速压低接受概率并抬高退票与投诉风险；行业可要求平台在下单前完整展示票面价、服务费与溢价构成，对溢价票提供阶梯退改与冷静期，并开放按预算筛选座位、设置价格提醒等工具，使消费者在余票压力下作出知情选择。
+
+\subsection{研究局限与未来展望}
+
+本文有四点局限。样本方面，线上配额投放使样本偏向18—34岁与高线城市人群，属于非概率样本，向全国消费者外推需结合概率抽样或实名交易数据验证。设计方面，情景实验以静态座位图呈现余票压力，受访者面对假设选择，与真实支付仍有差异，且未操纵余票变化速度与提示频率；后续可引入动态余票页面与眼动等测量。方法方面，区间删失AFT依赖参数分布，低敏感且余票紧张组的预测右删失比例达41.72\%，920元以上阈值只能外推；半参数区间删失模型与更高价位报价点可减少这一依赖。定价模型方面，需求库存比被视作外生给定，未纳入竞争、声誉、退票回流与消费者学习；后续可将阈值分布嵌入多品类动态定价模型。
+
+后续可在真实交易场景检验阈值表与最优溢价规则，并结合平台实验识别余票提示、公平感知与购买行为的因果机制。
+
+%========================================================================================
+%  参考文献
+%========================================================================================
+\begin{thebibliography}{99}
+\bibitem{guofa2024} 国务院. 关于促进服务消费高质量发展的意见：国发〔2024〕18号[Z]. 2024.
+\bibitem{mct2023} 文化和旅游部, 公安部. 关于进一步加强大型营业性演出活动规范管理促进演出市场健康有序发展的通知[Z]. 2023.
+\bibitem{capia2026} 中国演出行业协会. 2025年全国演出市场简报[R]. 北京: 中国演出行业协会, 2026.
+\bibitem{capia2026live} 中国演出行业协会, 灯塔专业版. 2025现场音乐演出市场分析报告[R]. 北京: 中国演出行业协会, 2026.
+\bibitem{kahneman1986} Kahneman D, Knetsch J L, Thaler R. Fairness as a constraint on profit seeking: entitlements in the market[J]. American Economic Review, 1986, 76(4): 728-741.
+\bibitem{xia2004} Xia L, Monroe K B, Cox J L. The price is unfair! A conceptual framework of price fairness perceptions[J]. Journal of Marketing, 2004, 68(4): 1-15.
+\bibitem{rosenrosen1997} Rosen S, Rosen A. Ticket pricing[J]. The Journal of Law and Economics, 1997, 40(2): 351-376.
+\bibitem{leslie2014} Leslie P, Sorensen A. Resale and rent-seeking: an application to ticket markets[J]. The Review of Economic Studies, 2014, 81(1): 266-300.
+\bibitem{bhave2023} Bhave A, Budish E. Primary-market auctions for event tickets: eliminating the rents of ``Bob the Broker''?[J]. American Economic Journal: Microeconomics, 2023, 15(1): 142-170.
+\bibitem{turnbull1976} Turnbull B W. The empirical distribution function with arbitrarily grouped, censored and truncated data[J]. Journal of the Royal Statistical Society: Series B, 1976, 38(3): 290-295.
+\bibitem{buckley1979} Buckley J, James I. Linear regression with censored data[J]. Biometrika, 1979, 66(3): 429-436.
+\bibitem{lindsey1998} Lindsey J C, Ryan L M. Methods for interval-censored data[J]. Statistics in Medicine, 1998, 17(2): 219-238.
+\bibitem{rosen1974} Rosen S. Hedonic prices and implicit markets: product differentiation in pure competition[J]. Journal of Political Economy, 1974, 82(1): 34-55.
+\bibitem{kimes1989} Kimes S E. The basics of yield management[J]. Cornell Hotel and Restaurant Administration Quarterly, 1989, 30(3): 14-19.
+\bibitem{elmaghraby2003} Elmaghraby W, Keskinocak P. Dynamic pricing in the presence of inventory considerations: research overview, current practices, and future directions[J]. Management Science, 2003, 49(10): 1287-1309.
+\bibitem{bitran2003} Bitran G, Caldentey R. An overview of pricing models for revenue management[J]. Manufacturing \& Service Operations Management, 2003, 5(3): 203-229.
+\bibitem{denboer2015} den Boer A V. Dynamic pricing and learning: historical origins, current research, and new directions[J]. Surveys in Operations Research and Management Science, 2015, 20(1): 1-18.
+\bibitem{lynn1991} Lynn M. Scarcity effects on value: a quantitative review of the commodity theory literature[J]. Psychology \& Marketing, 1991, 8(1): 43-57.
+\bibitem{stock2005} Stock A, Balachander S. The making of a ``hot product'': a signaling explanation of marketers' scarcity strategy[J]. Management Science, 2005, 51(8): 1181-1192.
+\bibitem{suri2007} Suri R, Kohli C, Monroe K B. The effects of perceived scarcity on consumers' processing of price information[J]. Journal of the Academy of Marketing Science, 2007, 35(1): 89-100.
+\bibitem{tversky1974} Tversky A, Kahneman D. Judgment under uncertainty: heuristics and biases[J]. Science, 1974, 185(4157): 1124-1131.
+\bibitem{mazumdar2005} Mazumdar T, Raj S P, Sinha I. Reference price research: review and propositions[J]. Journal of Marketing, 2005, 69(4): 84-102.
+\bibitem{haws2006} Haws K L, Bearden W O. Dynamic pricing and consumer fairness perceptions[J]. Journal of Consumer Research, 2006, 33(3): 304-311.
+\bibitem{gabor1966} Gabor A, Granger C W J. Price as an indicator of quality: report on an enquiry[J]. Economica, 1966, 33(129): 43-70.
+\bibitem{louviere2000} Louviere J J, Hensher D A, Swait J D. Stated Choice Methods: Analysis and Application[M]. Cambridge: Cambridge University Press, 2000.
+\bibitem{kalbfleisch2002} Kalbfleisch J D, Prentice R L. The Statistical Analysis of Failure Time Data[M]. 2nd ed. Hoboken: Wiley, 2002.
+\bibitem{lancaster1990} Lancaster T. Econometric Analysis of Transition Data[M]. Cambridge: Cambridge University Press, 1990.
+\bibitem{wei1992} Wei L J. The accelerated failure time model: a useful alternative to the Cox regression model in survival analysis[J]. Statistics in Medicine, 1992, 11(14-15): 1871-1879.
+\bibitem{han1990} Han A, Hausman J A. Flexible parametric estimation of duration and competing risk models[J]. Journal of Applied Econometrics, 1990, 5(1): 1-28.
+\bibitem{talluri} Talluri K T, van Ryzin G J. The Theory and Practice of Revenue Management[M]. Boston: Kluwer Academic Publishers, 2004.
+\end{thebibliography}
+
+\appendix
+\ctexset{section={number=\Alph{section}\hspace{0.6em},aftername={}}}
+\section{附录}
+
+\subsection*{（一）调查问卷}
+
+\noindent\textbf{第一部分\quad 基本信息}
+\begin{enumerate}[label=Q\arabic*,leftmargin=2.8em]
+  \item 您的性别：$\square$男 \quad $\square$女
+  \item 您的年龄：$\square$18岁以下 \quad $\square$18—24岁 \quad $\square$25—34岁 \quad $\square$35—44岁 \quad $\square$45—54岁 \quad $\square$55岁及以上
+  \item 您目前常住的城市层级：$\square$一线 \quad $\square$新一线 \quad $\square$二线 \quad $\square$三线及以下
+\end{enumerate}
+
+\noindent\textbf{第二部分\quad 购票习惯与态度}
+\begin{enumerate}[label=Q\arabic*,leftmargin=2.8em,resume]
+  \item 购票前，我会在多个票务平台比较价格。\\$\square$非常不同意 \quad $\square$不同意 \quad $\square$一般 \quad $\square$同意 \quad $\square$非常同意
+  \item 为了更好的座位，我愿意多付钱。\\$\square$非常不同意 \quad $\square$不同意 \quad $\square$一般 \quad $\square$同意 \quad $\square$非常同意
+  \item 过去12个月，您现场观看演唱会的次数：$\square$0次 \quad $\square$1—2次 \quad $\square$3—5次 \quad $\square$6—10次 \quad $\square$11次及以上
+  \item 在下面这张座位图中，您认为C位的余票数量：\\$\square$很少 \quad $\square$比较少 \quad $\square$一般 \quad $\square$比较多 \quad $\square$很多
+  \item 您认为C位的票会很快售空。\\$\square$很不同意 \quad $\square$不同意 \quad $\square$一般 \quad $\square$同意 \quad $\square$很同意
+\end{enumerate}
+
+\noindent\textbf{第三部分\quad 情景与初始选择}
+
+\noindent 请阅读以下情景与座位图（舞台位于上方，C位紧邻舞台中央，次位位于C位后方及两侧；C位票面价680元，次位票面价480元）。页面同时显示当前场次C位余票的数量提示。阅读后请回答：
+\begin{enumerate}[label=Q\arabic*,leftmargin=2.8em,resume]
+  \item 在这种情况下，您的选择是：$\square$购买C位（680元） \quad $\square$购买次位（480元） \quad $\square$放弃观看
+\end{enumerate}
+
+\noindent\textbf{第四部分\quad 价格阶梯}
+
+\noindent 若Q9选择“购买C位”，请依次回答Q10—Q13；若Q9选择“购买次位”，请回答Q15—Q19；若Q9选择“放弃观看”，请回答Q20并在需要时回答Q21—Q25。
+\begin{enumerate}[label=Q\arabic*,leftmargin=2.8em,resume]
+  \item C位票价涨至740元（较票面价$+8.82$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价涨至800元（$+17.65$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价涨至860元（$+26.47$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价涨至920元（$+35.29$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \setcounter{enumi}{14}
+  \item C位票价降至620元（$-8.82$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至560元（$-17.65$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至500元（$-26.47$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至440元（$-35.29$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至380元（$-44.12$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item 您放弃观看的主要原因是：$\square$C位溢价太高，次位我又不想坐 \quad $\square$我认为票价整体太贵
+  \item C位票价降至620元（$-8.82$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至560元（$-17.65$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至500元（$-26.47$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至440元（$-35.29$\%），您是否接受？$\square$接受 \quad $\square$不接受
+  \item C位票价降至380元（$-44.12$\%），您是否接受？$\square$接受 \quad $\square$不接受
+\end{enumerate}
+
+\noindent\textbf{第五部分\quad 开放题}
+\begin{enumerate}[label=Q\arabic*,leftmargin=2.8em,resume]
+  \item 对于演唱会选座与票价，您还有什么想说的？（选填）
+\end{enumerate}
+
+\subsection*{（二）AI工具使用说明}
+
+本文在文献检索、Python代码语法检查与Matplotlib绘图参数调整、部分段落语句通顺度与术语一致性检查中使用了生成式人工智能工具。研究设计、问卷题项、抽样方案、模型设定、结果数值与政策建议均由作者团队确定并核验，全部统计量、置信区间与图表均由作者团队依据原始数据运行代码生成，人工智能工具未参与数据生成与结论判断；文中引用的文献均经CrossRef等数据库核对。
+
+\end{document}
+
