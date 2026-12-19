@@ -1,0 +1,88 @@
+% 第四章 初识图景：余票压力下的选择轮廓
+\section{初识图景：余票压力下的选择轮廓}
+
+\subsection{初始选择：余票提示下的座位去向}
+
+初始选择在三组之间差异明显。\cref{tab:initial}显示，余票较多时选择C位的比例为39.6\%，余票紧张时升至67.4\%，提高27.8个百分点；放弃观看的比例由14.4\%降至6.4\%。在C位票面价并未改变的情况下，这27.8个百分点完全来自余票提示，说明余票数量不仅是价格信息，也是座位价值与机会成本的信号。不过，这一选择只反映受访者在680元上的取舍，愿意为C位多付多少仍需由后续价格阶梯还原。
+
+\begin{table}[H]
+\centering
+\caption{不同余票压力下的初始选择}
+\label{tab:initial}
+\begin{tabular}{lccccc}
+\toprule
+组别 & $n$ & 购买C位 & 购买次位 & 放弃观看 & C位选择占比（\%） \\
+\midrule
+余票较多 & 500 & 198 & 230 & 72 & 39.6 \\
+余票适中 & 500 & 281 & 170 & 49 & 56.2 \\
+余票紧张 & 500 & 337 & 131 & 32 & 67.4 \\
+\midrule
+合计 & 1500 & 816 & 531 & 153 & 54.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{不同余票压力下的选择路径与删失结构}
+
+阶梯回答把每位受访者的支付意愿压缩为一个区间或一个单侧边界，删失结构如\cref{fig:censor}所示。全样本以区间删失为主（75.53\%），右删失占17.80\%，左删失仅6.67\%。从余票较多到紧张，右删失比例由10.0\%升至26.0\%，左删失比例由10.4\%降至3.0\%。左删失意味着即使C位降至380元仍不愿购买，多集中在认为整体票价太贵的放弃者与部分次位偏好者；右删失意味着愿意支付920元以上，这部分受访者在余票紧张组明显增多。
+
+左删失比例随余票压力下降，说明余票紧张既抬高了原有C位购买者的出价上限，也把一部分原本只在折价时考虑C位的受访者拉回了C位选择；右删失的同步上升则意味着，若只对区间样本建模，会低估余票压力的效应。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{q1_02_censoring_structure}
+\caption{不同余票压力下的删失结构}
+\label{fig:censor}
+\end{figure}
+
+\subsection{基于Turnbull估计的溢价接受分布}
+
+Turnbull估计在不对分布形态作参数假设的前提下，最大化观测区间对应的概率质量。将MAPR的取值离散化为有限个支撑点$s_1<s_2<\cdots<s_m$，记第$i$个观测对应的支撑点集合为$A_i$：区间删失对应$A_i=\{j:\,s_j\in(l_i,u_i]\}$，左删失对应$A_i=\{j:\,s_j\le U_i\}$，右删失对应$A_i=\{j:\,s_j>L_i\}$。概率质量$p_j=\Pr(\mathrm{MAPR}=s_j)$的似然为
+\begin{equation}
+L(p)=\prod_{i=1}^{n}\sum_{j\in A_i}p_j,\qquad \sum_{j=1}^{m}p_j=1,\quad p_j\ge0.
+\label{eq:turnbull}
+\end{equation}
+式~\eqref{eq:turnbull}用EM算法迭代求解，以相邻两次概率质量的最大绝对差小于$10^{-10}$为收敛标准。得到支撑点质量后，生存函数与分位数分别由
+\begin{equation}
+S(t)=1-\sum_{j:\,s_j\le t}p_j,\qquad Q(q)=\min\left\{s_j:\,\sum_{k\le j}p_k\ge q\right\}
+\label{eq:turnbullq}
+\end{equation}
+计算，其中$q\in[0,1]$为分位水平。若某分位点落在右删失尾部以致$\sum_{k\le j}p_k$始终达不到$q$，则以最高观测支撑点作为该分位点的下界并标注右删失。
+
+\cref{tab:turnbull}与\cref{fig:turnbull}报告了Turnbull估计结果。中位MAPR由余票较多时的0\%（680元）升至适中时的8.82\%与紧张时的17.65\%（800元），紧张组的P75达到右删失边界35.29\%（920元）。各分位点随余票压力整体右移，高端上移更多：票面价680元处的生存概率由0.396升至0.674，920元处由0.100升至0.260，与右删失比例上升相互印证。
+
+\begin{table}[H]
+\centering
+\caption{Turnbull估计的MAPR分位数}
+\label{tab:turnbull}
+\begin{tabular}{lccccccc}
+\toprule
+\multirow{2}{*}{组别} & \multirow{2}{*}{$n$} & \multicolumn{2}{c}{P25} & \multicolumn{2}{c}{P50} & \multicolumn{2}{c}{P75} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ &  & MAPR（\%） & WTP（元） & MAPR（\%） & WTP（元） & MAPR（\%） & WTP（元） \\
+\midrule
+余票较多 & 500 & $-26.47$ & 500 & 0.00 & 680 & 17.65 & 800 \\
+余票适中 & 500 & $-17.65$ & 560 & 8.82 & 740 & 26.47 & 860 \\
+余票紧张 & 500 & 0.00 & 680 & 17.65 & 800 & 35.29 & 920 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{q1_01_turnbull_curves}
+\caption{不同余票压力下的Turnbull生存曲线}
+\label{fig:turnbull}
+\end{figure}
+
+\subsection{关键变量相关性分析}
+
+关键变量的Spearman相关系数矩阵如\cref{fig:corr}所示。余票压力与感知稀缺、预期售空的相关系数分别为0.746与0.512，感知稀缺与预期售空为0.710，三者相关较高但并非同一指标；价格敏感度、C位偏好、观演频率与其余变量的相关系数绝对值均不超过0.09，在情景组间近似独立。情景操纵改变了受访者的稀缺判断，而价格敏感度与座位偏好未随情景漂移，适合作为解释变量与交互项来源。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{q0_01_correlation_heatmap}
+\caption{关键变量的Spearman相关系数矩阵}
+\label{fig:corr}
+\end{figure}
+

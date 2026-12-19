@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.18)  19 DEC 2026 15:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.18)  19 DEC 2026 15:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1387,35 +1387,126 @@ LaTeX Info: Redefining \labelcref on input line 2370.
 LaTeX Info: Redefining \labelcpageref on input line 2370.
 )
 ==> First Aid for cleveref.sty applied!
-Package hyperref Info: Option `CJKbookmarks' set `true' on input line 117.
-Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 117.
+Package hyperref Info: Option `CJKbookmarks' set `true' on input line 118.
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 118.
 
-Package hyperref Info: Option `bookmarksopen' set `true' on input line 117.
-Package hyperref Info: Option `colorlinks' set `true' on input line 117.
-Package hyperref Info: Option `breaklinks' set `true' on input line 117.
-(./main.aux)
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 118.
+Package hyperref Info: Option `colorlinks' set `true' on input line 118.
+Package hyperref Info: Option `breaklinks' set `true' on input line 118.
+(./main.aux
+
+Package natbib Warning: Citation `guofa2024' multiply defined.
+
+
+Package natbib Warning: Citation `mct2023' multiply defined.
+
+
+Package natbib Warning: Citation `capia2026' multiply defined.
+
+
+Package natbib Warning: Citation `capia2026live' multiply defined.
+
+
+Package natbib Warning: Citation `kahneman1986' multiply defined.
+
+
+Package natbib Warning: Citation `xia2004' multiply defined.
+
+
+Package natbib Warning: Citation `rosenrosen1997' multiply defined.
+
+
+Package natbib Warning: Citation `leslie2014' multiply defined.
+
+
+Package natbib Warning: Citation `bhave2023' multiply defined.
+
+
+Package natbib Warning: Citation `turnbull1976' multiply defined.
+
+
+Package natbib Warning: Citation `buckley1979' multiply defined.
+
+
+Package natbib Warning: Citation `lindsey1998' multiply defined.
+
+
+Package natbib Warning: Citation `rosen1974' multiply defined.
+
+
+Package natbib Warning: Citation `kimes1989' multiply defined.
+
+
+Package natbib Warning: Citation `elmaghraby2003' multiply defined.
+
+
+Package natbib Warning: Citation `bitran2003' multiply defined.
+
+
+Package natbib Warning: Citation `denboer2015' multiply defined.
+
+
+Package natbib Warning: Citation `lynn1991' multiply defined.
+
+
+Package natbib Warning: Citation `stock2005' multiply defined.
+
+
+Package natbib Warning: Citation `suri2007' multiply defined.
+
+
+Package natbib Warning: Citation `tversky1974' multiply defined.
+
+
+Package natbib Warning: Citation `mazumdar2005' multiply defined.
+
+
+Package natbib Warning: Citation `haws2006' multiply defined.
+
+
+Package natbib Warning: Citation `gabor1966' multiply defined.
+
+
+Package natbib Warning: Citation `louviere2000' multiply defined.
+
+
+Package natbib Warning: Citation `kalbfleisch2002' multiply defined.
+
+
+Package natbib Warning: Citation `lancaster1990' multiply defined.
+
+
+Package natbib Warning: Citation `wei1992' multiply defined.
+
+
+Package natbib Warning: Citation `han1990' multiply defined.
+
+
+Package natbib Warning: Citation `talluri' multiply defined.
+
+)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 186.
-LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 187.
+LaTeX Font Info:    ... okay on input line 187.
 
 Package fontspec Info: 
 (fontspec)             Adjusting the maths setup (use [no-math] to avoid
@@ -1423,64 +1514,64 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup9
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 186.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 186.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 186.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 186.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 186.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 186.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 186.
-LaTeX Font Info:    Redeclaring math accent \check on input line 186.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 186.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 186.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 186.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 186.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 186.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 187.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 187.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 187.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 187.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 187.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 187.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 187.
+LaTeX Font Info:    Redeclaring math accent \check on input line 187.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 187.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 187.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 187.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 187.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 186.
+(Font)              `operators' in the math version `normal' on input line 187.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> TU/TimesNewRoman(0)/m/n on input line 1
-86.
+87.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 186.
+(Font)              `operators' in the math version `bold' on input line 187.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/m/n on input line 
-186.
+187.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/m/n on 
-input line 186.
+input line 187.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/TimesNewRoman(0)/m/it on input line
- 186.
+ 187.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/b/n on input line 
-186.
+187.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/Arial(0)/m/n on input line 186.
+(Font)                  OT1/cmss/m/n --> TU/Arial(0)/m/n on input line 187.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 186.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 187.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/b/n on 
-input line 186.
+input line 187.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> TU/TimesNewRoman(0)/b/it on input lin
-e 186.
+e 187.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/Arial(0)/b/n on input line 186.
+(Font)                  OT1/cmss/bx/n --> TU/Arial(0)/b/n on input line 187.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 186.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 187.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1519,11 +1610,12 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 186.
+Package hyperref Info: Link coloring ON on input line 187.
 (./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
+ (./sections/00_frontmatter.tex
 File: figures/封面图.jpg Graphic file (type bmp)
 <figures/封面图.jpg>
 File: figures/背景图.png Graphic file (type bmp)
@@ -1560,237 +1652,9 @@ Package fontspec Info:
 
 
 LaTeX Font Warning: Font shape `TU/SimHei(0)/b/n' undefined
-(Font)              using `TU/SimHei(0)/m/n' instead on input line 204.
+(Font)              using `TU/SimHei(0)/m/n' instead on input line 19.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 209
-.
-
-(d:/Program Files (x86)/Work applications/texlive/2026/texmf-dist/tex/latex/ams
-fonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 209
-.
-
-(d:/Program Files (x86)/Work applications/texlive/2026/texmf-dist/tex/latex/ams
-fonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [2] (./main.toc
-
-Package fontspec Info: 
-(fontspec)             Could not resolve font "SimSun/BI" (it probably doesn't
-(fontspec)             exist).
+LaTeX Font Info:    Trying to load font information for U+msa on input line 24.
 
 
-Package fontspec Info: 
-(fontspec)             Could not resolve font "SimSun/B" (it probably doesn't
-(fontspec)             exist).
-
-
-Package fontspec Info: 
-(fontspec)             Could not resolve font "SimSun/I" (it probably doesn't
-(fontspec)             exist).
-
-
-Package fontspec Info: 
-(fontspec)             Font family 'SimSun(1)' created for font 'SimSun' with
-(fontspec)             options [Script={CJK}].
-(fontspec)              
-(fontspec)              This font family consists of the following NFSS
-(fontspec)             series/shapes:
-(fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"SimSun/OT:script=hani;language=dflt;"
-
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [3
-
-])
-\tf@toc=\write5
-\openout5 = `main.toc'.
-
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [4] (./main.lof)
-\tf@lof=\write6
-\openout6 = `main.lof'.
-
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [5
-
-] (./main.lot)
-\tf@lot=\write7
-\openout7 = `main.lot'.
-
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [6
-
-]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
-
-[7
-
-]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [8]
-
-LaTeX Font Warning: Font shape `TU/SimSun(1)/b/n' undefined
-(Font)              using `TU/SimSun(1)/m/n' instead on input line 274.
-
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
-[9]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [10]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [11]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [12]
-File: outputs/figures/cn/q1_00_interval_restore.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q1_00_interval_restore.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [13]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [14]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [15]
-File: outputs/figures/cn/q0_02_sample_profile.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q0_02_sample_profile.pdf>
-File: outputs/figures/cn/q0_03_price_attitude.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q0_03_price_attitude.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [16]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [17]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [18]
-File: outputs/figures/cn/q1_02_censoring_structure.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q1_02_censoring_structure.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [19]
-File: outputs/figures/cn/q1_01_turnbull_curves.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q1_01_turnbull_curves.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [20]
-File: outputs/figures/cn/q0_01_correlation_heatmap.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q0_01_correlation_heatmap.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [21]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [22]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [23]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
-
-[24]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [25]
-File: outputs/figures/cn/q2_02_heterogeneity_effects.pdf Graphic file (type pdf
-)
-<use outputs/figures/cn/q2_02_heterogeneity_effects.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [26]
-File: outputs/figures/cn/q2_03_robustness_scarcity.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q2_03_robustness_scarcity.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [27]
-File: outputs/figures/cn/q3_04_heatmap_quantiles.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q3_04_heatmap_quantiles.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [28]
-File: outputs/figures/cn/q3_05_right_censoring.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q3_05_right_censoring.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [29]
-File: outputs/figures/cn/q3_06_3d_surface_panels.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q3_06_3d_surface_panels.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [30]
-File: outputs/figures/cn/q4_07_acceptance_curves.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q4_07_acceptance_curves.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [31]
-File: outputs/figures/cn/q4_09_revenue_curves.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q4_09_revenue_curves.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [32]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [33]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [34]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [35]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [36]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [37]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [38]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
-
-[39]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [40]
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [41] (./main.aux)
- ***********
-LaTeX2e <2025-11-01>
-L3 programming layer <2022/07/14>
- ***********
-
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DF4738F5BA4887746F804623DC08EA92;7214.
- ) 
-Here is how much of TeX's memory you used:
- 33007 strings out of 468168
- 746945 string characters out of 5418930
- 1142810 words of memory out of 5000000
- 61168 multiletter control sequences out of 15000+600000
- 644104 words of font info for 154 fonts, out of 8000000 for 9000
- 1348 hyphenation exceptions out of 8191
- 93i,18n,112p,3237b,952s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-Output written on main.pdf (41 pages).
+(d:/Program Files (x86)/Work applications/texlive/2026/

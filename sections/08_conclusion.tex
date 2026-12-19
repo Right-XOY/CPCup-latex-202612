@@ -1,0 +1,82 @@
+% 第八章 结论建议：在溢价与流失之间寻找平衡
+\section{结论建议：在溢价与流失之间寻找平衡}
+
+\subsection{主要研究结论}
+
+本文以1500份情景实验样本为基础，用区间删失生存分析刻画了消费者对C位溢价的接受阈值，并把它与需求库存比结合，回答了余票压力下“对谁、何时、加多少”的问题。主要结论可以归纳为以下六条。
+
+第一，余票压力显著抬高C位溢价接受阈值。中位MAPR由余票较多时的0\%升至紧张时的17.65\%，右删失比例由10.0\%升至26.0\%，AFT时间比为1.184（\cref{tab:coef}），支持稀缺提升价值的判断\upcite{lynn1991,suri2007}；余票紧张为提价提供了需求基础，幅度须以阈值分布为界。
+
+第二，价格敏感度是更强的约束。价格敏感度每提高1分，支付意愿下降10.2\%，从1分到5分的累计差异约40个百分点，明显超过余票紧张带来的17个百分点；C位偏好与观演频率也稳定抬高阈值，一线与新一线城市高于三线及以下，性别与年龄不显著。识别“对谁加价”比判断“何时加价”更关键。
+
+第三，感知稀缺在控制情景后无增量解释力，但单独作用显著：仅感知模型中其时间比为1.052（$p<0.001$）。情景操纵部分通过感知稀缺影响支付意愿，平台更应关注余票提示本身的可信度与可感知性。
+
+第四，交互效应在对数尺度上不显著（联合检验$p=0.526$），但阈值在水平上分化明显：余票紧张时低敏感人群的中位MAPR为28.72\%，高敏感人群为$-11.89$\%（599元）。人群差异主要体现在基准阈值位置，平台应按人群设定价格水平，而非使用同一提价比例。
+
+第五，右删失形成可识别的尾部风险：低敏感、余票紧张组的预测右删失概率达41.72\%，超过35.29\%的溢价区间缺少足够价格点支撑，平台若要定在35\%以上，需要价格试探或拍卖机制补充信息。
+
+第六，容量约束下的最优溢价由需求库存比与阈值分布共同决定。$\lambda=1$时最优报价为680元；$\lambda>1$时最优报价为支付意愿分布的$1-1/\lambda$分位点，接受概率约$1/\lambda$，满座率为1，收入提升幅度与溢价率相同。$\lambda$越高、余票越紧张、价格敏感度越低，提价空间越大，其中$\lambda=4$、余票紧张的低敏感组可提价37.50\%，已属外推；Weibull分布下排序与方向不变。
+
+\subsection{对票务平台与主办方的定价建议}
+
+基于上述结论，本文从票务平台与主办方的经营决策角度提出四项建议。
+
+第一，建立“余票压力—需求库存比—价格敏感”三层定价规则，而不是按单一余票比例统一加价。平台可在余票紧张（C位可售比例低于约两成）且需求库存比不低于2时启用溢价，按人群价格敏感标签分层设价：低敏感人群可按$\lambda=2$、3、4分别设定约17\%、30\%、37.5\%的溢价上限；中敏感人群对应约6.5\%、18\%、25\%；高敏感人群在余票较多与适中时维持票面价，仅在余票紧张时给出不超过约14\%的溢价（\cref{tab:opt}）。余票较多时即使需求旺盛，也只在$\lambda\ge3$的低敏感人群中试探性提价，避免在需求尚未确认时透支价格信誉。
+
+第二，把价格敏感度作为可运营的分层标签，配套差异化产品而非单纯涨价。价格敏感度从1分到5分的累计差异可达40个百分点，平台可在用户授权范围内依据历史比价、退改签与候补行为构建分人群标签，对高敏感用户保留680元基准票与次位折扣选项，对低敏感用户提供C位优先购、选座权益或含周边服务的组合包，使溢价对应可感知的服务增量。对余票紧张时的高敏感人群，可通过候补队列与分时放票替代直接加价，减少价格不公平感\upcite{kahneman1986,xia2004}。
+
+第三，把余票信息披露做成可核查的服务承诺。情景操纵使感知稀缺从2.02升至4.14，稀缺感也确实转化为更高的支付意愿；消费者是否相信“即将售罄”，则取决于信息是否真实、口径是否一致。平台应公开余票统计口径、更新频率与锁票规则，避免以“仅剩少量”制造虚假紧张；在余票提示旁同步显示可售座位图与历史放票节奏，让消费者能够区分“真实余票减少”与“营销提示”。对余票紧张时的提价，应提前公示阶梯价格与适用条件，减少临时加价引发的公平性质疑\upcite{haws2006}。
+
+第四，把需求库存比纳入尾票调价的触发条件，并设置外推区间的决策规则。最优溢价取决于$\lambda$而非仅取决于余票比例，平台应结合候补人数、页面浏览量、历史转化率估计$\lambda$，当$\lambda<1.5$时维持票面价，当$\lambda$在2—4之间时按\cref{tab:opt}分档提价；当计算出的最优报价超过920元时，不应直接按模型外推定价，而应通过小流量试探、竞价候补或二级市场联动获取高价位的真实需求信息，并把溢价上限与退改规则一并公示。
+
+\subsection{对行业治理与消费者权益保护的启示}
+
+从行业治理角度看，余票压力下的动态定价需要规则约束，否则容易演变为“临期跳价”与信息不透明。监管部门与行业协会可在三方面着力。其一是要求票务平台公示动态定价规则，包括余票统计口径、调价触发条件、单场上调幅度上限与调价频率，对同一场次同一座位设置日度或场次累计涨幅上限，防止以余票紧张为由频繁跳价。其二是规范余票提示与座位图展示，禁止使用无法核验的“仅剩X张”“即将售罄”等模糊表述，要求余票数据与可售座位图一致，并说明锁票、退票回流与候补转售的库存变化，减少“虚假稀缺”对消费者判断的干扰。其三是关注价格敏感群体的可负担性，要求平台保留一定比例的票面价票或设置学生、低收入群体的优惠配额，对候补与退票回流的票源设置平价释放规则，避免余票紧张时的溢价全部由价格敏感消费者承担。
+
+从消费者权益保护角度看，高敏感消费者在余票紧张时的中位阈值仍低于票面价（$-11.89$\%），在其身上实施溢价会迅速压低接受概率并抬高退票与投诉风险；行业可要求平台在下单前完整展示票面价、服务费与溢价构成，对溢价票提供阶梯退改与冷静期，并开放按预算筛选座位、设置价格提醒等工具，使消费者在余票压力下作出知情选择。
+
+\subsection{研究局限与未来展望}
+
+本文有四点局限。样本方面，线上配额投放使样本偏向18—34岁与高线城市人群，属于非概率样本，向全国消费者外推需结合概率抽样或实名交易数据验证。设计方面，情景实验以静态座位图呈现余票压力，受访者面对假设选择，与真实支付仍有差异，且未操纵余票变化速度与提示频率；后续可引入动态余票页面与眼动等测量。方法方面，区间删失AFT依赖参数分布，低敏感且余票紧张组的预测右删失比例达41.72\%，920元以上阈值只能外推；半参数区间删失模型与更高价位报价点可减少这一依赖。定价模型方面，需求库存比被视作外生给定，未纳入竞争、声誉、退票回流与消费者学习；后续可将阈值分布嵌入多品类动态定价模型。
+
+后续可在真实交易场景检验阈值表与最优溢价规则，并结合平台实验识别余票提示、公平感知与购买行为的因果机制。
+
+%========================================================================================
+%  参考文献
+%========================================================================================
+\begin{thebibliography}{99}
+\bibitem{guofa2024} 国务院. 关于促进服务消费高质量发展的意见：国发〔2024〕18号[Z]. 2024.
+\bibitem{mct2023} 文化和旅游部, 公安部. 关于进一步加强大型营业性演出活动规范管理促进演出市场健康有序发展的通知[Z]. 2023.
+\bibitem{capia2026} 中国演出行业协会. 2025年全国演出市场简报[R]. 北京: 中国演出行业协会, 2026.
+\bibitem{capia2026live} 中国演出行业协会, 灯塔专业版. 2025现场音乐演出市场分析报告[R]. 北京: 中国演出行业协会, 2026.
+\bibitem{kahneman1986} Kahneman D, Knetsch J L, Thaler R. Fairness as a constraint on profit seeking: entitlements in the market[J]. American Economic Review, 1986, 76(4): 728-741.
+\bibitem{xia2004} Xia L, Monroe K B, Cox J L. The price is unfair! A conceptual framework of price fairness perceptions[J]. Journal of Marketing, 2004, 68(4): 1-15.
+\bibitem{rosenrosen1997} Rosen S, Rosen A. Ticket pricing[J]. The Journal of Law and Economics, 1997, 40(2): 351-376.
+\bibitem{leslie2014} Leslie P, Sorensen A. Resale and rent-seeking: an application to ticket markets[J]. The Review of Economic Studies, 2014, 81(1): 266-300.
+\bibitem{bhave2023} Bhave A, Budish E. Primary-market auctions for event tickets: eliminating the rents of ``Bob the Broker''?[J]. American Economic Journal: Microeconomics, 2023, 15(1): 142-170.
+\bibitem{turnbull1976} Turnbull B W. The empirical distribution function with arbitrarily grouped, censored and truncated data[J]. Journal of the Royal Statistical Society: Series B, 1976, 38(3): 290-295.
+\bibitem{buckley1979} Buckley J, James I. Linear regression with censored data[J]. Biometrika, 1979, 66(3): 429-436.
+\bibitem{lindsey1998} Lindsey J C, Ryan L M. Methods for interval-censored data[J]. Statistics in Medicine, 1998, 17(2): 219-238.
+\bibitem{rosen1974} Rosen S. Hedonic prices and implicit markets: product differentiation in pure competition[J]. Journal of Political Economy, 1974, 82(1): 34-55.
+\bibitem{kimes1989} Kimes S E. The basics of yield management[J]. Cornell Hotel and Restaurant Administration Quarterly, 1989, 30(3): 14-19.
+\bibitem{elmaghraby2003} Elmaghraby W, Keskinocak P. Dynamic pricing in the presence of inventory considerations: research overview, current practices, and future directions[J]. Management Science, 2003, 49(10): 1287-1309.
+\bibitem{bitran2003} Bitran G, Caldentey R. An overview of pricing models for revenue management[J]. Manufacturing \& Service Operations Management, 2003, 5(3): 203-229.
+\bibitem{denboer2015} den Boer A V. Dynamic pricing and learning: historical origins, current research, and new directions[J]. Surveys in Operations Research and Management Science, 2015, 20(1): 1-18.
+\bibitem{lynn1991} Lynn M. Scarcity effects on value: a quantitative review of the commodity theory literature[J]. Psychology \& Marketing, 1991, 8(1): 43-57.
+\bibitem{stock2005} Stock A, Balachander S. The making of a ``hot product'': a signaling explanation of marketers' scarcity strategy[J]. Management Science, 2005, 51(8): 1181-1192.
+\bibitem{suri2007} Suri R, Kohli C, Monroe K B. The effects of perceived scarcity on consumers' processing of price information[J]. Journal of the Academy of Marketing Science, 2007, 35(1): 89-100.
+\bibitem{tversky1974} Tversky A, Kahneman D. Judgment under uncertainty: heuristics and biases[J]. Science, 1974, 185(4157): 1124-1131.
+\bibitem{mazumdar2005} Mazumdar T, Raj S P, Sinha I. Reference price research: review and propositions[J]. Journal of Marketing, 2005, 69(4): 84-102.
+\bibitem{haws2006} Haws K L, Bearden W O. Dynamic pricing and consumer fairness perceptions[J]. Journal of Consumer Research, 2006, 33(3): 304-311.
+\bibitem{gabor1966} Gabor A, Granger C W J. Price as an indicator of quality: report on an enquiry[J]. Economica, 1966, 33(129): 43-70.
+\bibitem{louviere2000} Louviere J J, Hensher D A, Swait J D. Stated Choice Methods: Analysis and Application[M]. Cambridge: Cambridge University Press, 2000.
+\bibitem{kalbfleisch2002} Kalbfleisch J D, Prentice R L. The Statistical Analysis of Failure Time Data[M]. 2nd ed. Hoboken: Wiley, 2002.
+\bibitem{lancaster1990} Lancaster T. Econometric Analysis of Transition Data[M]. Cambridge: Cambridge University Press, 1990.
+\bibitem{wei1992} Wei L J. The accelerated failure time model: a useful alternative to the Cox regression model in survival analysis[J]. Statistics in Medicine, 1992, 11(14-15): 1871-1879.
+\bibitem{han1990} Han A, Hausman J A. Flexible parametric estimation of duration and competing risk models[J]. Journal of Applied Econometrics, 1990, 5(1): 1-28.
+\bibitem{talluri} Talluri K T, van Ryzin G J. The Theory and Practice of Revenue Management[M]. Boston: Kluwer Academic Publishers, 2004.
+\end{thebibliography}
+
+\appendix
+\ctexset{section={number=\Alph{section}\hspace{0.6em},aftername={}}}
+
