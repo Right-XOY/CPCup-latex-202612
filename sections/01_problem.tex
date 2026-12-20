@@ -3,11 +3,27 @@
 
 \subsection{研究背景与问题提出}
 
-文化消费是扩大内需、促进服务消费的重要领域。2024年8月，国务院印发《关于促进服务消费高质量发展的意见》，明确提出扩大文化演出市场供给、提高审批效率、增加演出场次\upcite{guofa2024}；2023年文化和旅游部、公安部联合发布通知，在大型演出活动实行实名购票与实名入场，并要求建立合理的梯次退票机制、公开销售门票比例不得低于核准观众数量的85\%\upcite{mct2023}。政策支持与市场治理并行，推动了演出市场扩容：2025年全国大型演唱会票房295.58亿元，同比增长13.7\%，观演人次近3800万\upcite{capia2026,capia2026live}。
+文化消费是扩大内需、促进服务消费的重要领域。2024年8月，国务院印发《关于促进服务消费高质量发展的意见》，明确提出扩大文化演出市场供给、提高审批效率、增加演出场次\upcite{guofa2024}；2023年文化和旅游部、公安部联合发布通知，在大型演出活动实行实名购票与实名入场，并要求建立合理的梯次退票机制、公开销售门票比例不得低于核准观众数量的85\%\upcite{mct2023}。政策支持与市场治理并行，推动了演出市场扩容：2025年全国大型演唱会票房295.58亿元，同比增长13.7\%，观演人次近3800万\upcite{capia2026,capia2026live}。相关政策与市场数据的时间线如\cref{fig:policy}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_policy_timeline}
+\caption{政策与市场背景时间线}
+\label{fig:policy}
+\end{figure}
 
 市场扩张的同时，座位与价格的矛盾逐渐显现。热门场次在开票后短时间内售罄，票务平台随即在余票页面提示“仅剩少量”“即将售罄”，主办方也开始尝试分区定价、尾票调价与候补转售等价格手段。从经营角度看，余票数量是需求强度的直接信号：当C位余票所剩不多时适度提价，可以把支付意愿较高的消费者与支付意愿较低的消费者区分开来，提高每席收益并减少黄牛套利空间；从消费者角度看，同一座位在开票后随余票减少而涨价，容易被理解为利用稀缺信息进行的临时加价，进而引发价格不公平感，甚至导致原本愿意购票的消费者转向次位或放弃观看\upcite{kahneman1986,xia2004}。余票信息既是需求侧的价格线索，也是供给侧调节收入的杠杆，围绕它形成的价格命题难以凭经验直接回答。
 
 与市场热度相比，现有讨论大多停留在现象层面：媒体关注“临期涨价”“大数据看人下菜”，平台强调供需决定价格，学界则多从拍卖、转售与二级市场成交数据出发讨论票务市场的定价效率\upcite{rosenrosen1997,leslie2014,bhave2023}。这些研究能够说明价格在总量上如何形成，却难以回答一个更贴近经营决策的问题：在余票压力上升的特定时点，面对不同类型的消费者，C位票价究竟可以提高多少而不至于把消费者推离。消费者并非同质的“市场需求曲线”，其价格敏感度、对座位的偏好强度、观演频率以及对稀缺的感知都会改变其溢价接受阈值；如果只用平均支付意愿描述需求，就会掩盖阈值在人群中的分布，也难以支撑分层定价。
+
+作为背景参照，本文对B站、虎扑与黑猫投诉平台的802条定价相关公开评论作了词频统计，讨论集中于门票、黄牛、加价、退差价与座位等环节（\cref{fig:wordcloud}），反映出消费者对价格形成过程的高度敏感；但这类讨论多为个案与情绪表达，难以回答溢价的上限。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_wordcloud_web}
+\caption{网络定价相关评论词云}
+\label{fig:wordcloud}
+\end{figure}
 
 由此，本文关注三个相互衔接的问题。其一，在不同余票压力下，消费者愿意为C位支付的最高溢价呈现怎样的分布，左删失与右删失分别占多大比例；其二，余票压力、价格敏感度、C位偏好与观演频率如何共同决定这一阈值，余票压力的作用是否随人群特征而变化；其三，在给定余票压力与需求库存比的条件下，票务平台可以设置多高的溢价，使接受概率与每席期望收入之间取得平衡。回答这三个问题，需要一种能够把个体选择还原为阈值区间、为阈值分布建模的测量框架，而非简单询问“愿意多付多少钱”。
 
@@ -25,23 +41,9 @@
 
 研究按“测量—刻画—解释—决策”四个阶段展开，技术路线如\cref{fig:roadmap}所示：前三章完成情景实验、抽样配额与数据质控，并以阶梯回答还原个体MAPR区间；第四章以删失结构与Turnbull估计刻画溢价接受分布；第五章识别主效应、交互效应与边际效应并检验稳健性；第六、七章输出分场景、分人群的定价阈值与最优溢价；第八章据此提出定价与治理建议。
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[font=\footnotesize,>=Stealth,node distance=4.2mm,
-  stage/.style={draw=black!55,rounded corners=2.5pt,align=center,minimum height=10mm,text width=103mm,inner sep=3pt,fill=black!2},
-  chap/.style={font=\footnotesize\heiti,text=black!70,anchor=west},
-  arr/.style={->,thick,draw=black!55}]
-\node[stage] (s1) {\textbf{情景实验与问卷设计}\quad 可视化座位图、三档余票压力、680元基准价与双向价格阶梯};
-\node[stage,below=of s1] (s2) {\textbf{数据收集、质控与均衡性检验}\quad 1500份有效样本、情景操纵检验、组间均衡与共线性诊断};
-\node[stage,below=of s2] (s3) {\textbf{非参数分布刻画}\quad 删失结构、\mbox{Turnbull}生存曲线、分位点与右删失比例};
-\node[stage,below=of s3] (s4) {\textbf{影响因素与异质性识别}\quad 区间删失\mbox{AFT}模型、分布选择、边际效应与稳健性检验};
-\node[stage,below=of s4] (s5) {\textbf{分场景分人群阈值输出}\quad \mbox{MAPR}分位数与置信区间、右删失尾部与三维阈值曲面};
-\node[stage,below=of s5] (s6) {\textbf{接受概率与最优溢价模拟}\quad 期望收入函数、需求库存比约束、分布敏感性与外推标注};
-\node[stage,below=of s6] (s7) {\textbf{结论与定价建议}\quad 平台分层溢价规则、行业治理启示、研究局限与展望};
-\node[chap,right=4mm of s1] {第二章};
-\foreach \i/\j/\c in {s1/s2/第三章,s2/s3/第四章,s3/s4/第五章,s4/s5/第六章,s5/s6/第七章,s6/s7/第八章}
-  {\draw[arr] (\i) -- (\j); \node[chap,right=4mm of \j] {\c};}
-\end{tikzpicture}
+\includegraphics[width=0.95\textwidth]{fig_roadmap_track}
 \caption{研究技术路线}
 \label{fig:roadmap}
 \end{figure}

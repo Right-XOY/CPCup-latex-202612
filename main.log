@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.18)  19 DEC 2026 15:27
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.18)  20 DEC 2026 12:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1634,49 +1634,56 @@ File: figures/背景图.png Graphic file (type bmp)
 
 ])
 (./sections/01_problem.tex
+File: figures/fig_policy_timeline.pdf Graphic file (type pdf)
+<use figures/fig_policy_timeline.pdf>
+
+
+LaTeX Font Warning: Font shape `TU/SimSun(1)/b/n' undefined
+(Font)              using `TU/SimSun(1)/m/n' instead on input line 11.
+
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
- [7
+[7
 
 ]
+File: figures/fig_wordcloud_web.pdf Graphic file (type pdf)
+<use figures/fig_wordcloud_web.pdf>
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
  [8]
-
-LaTeX Font Warning: Font shape `TU/SimSun(1)/b/n' undefined
-(Font)              using `TU/SimSun(1)/m/n' instead on input line 45.
-
+File: figures/fig_roadmap_track.pdf Graphic file (type pdf)
+<use figures/fig_roadmap_track.pdf>
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
-[9]
+ [9]
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
- [10]) (./sections/02_design.tex
+ [10]
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
- [11]
+ [11]) (./sections/02_design.tex
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
  [12]
+File: figures/背景图.png Graphic file (type bmp)
+<figures/背景图.png>
+ [13]
 File: outputs/figures/cn/q1_00_interval_restore.pdf Graphic file (type pdf)
 <use outputs/figures/cn/q1_00_interval_restore.pdf>
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
- [13]
+ [14]
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
- [14])
+ [15])
 (./sections/03_data.tex
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [15]
 File: outputs/figures/cn/q0_02_sample_profile.pdf Graphic file (type pdf)
 <use outputs/figures/cn/q0_02_sample_profile.pdf>
-File: outputs/figures/cn/q0_03_price_attitude.pdf Graphic file (type pdf)
-<use outputs/figures/cn/q0_03_price_attitude.pdf>
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
  [16]
+File: outputs/figures/cn/q0_03_price_attitude.pdf Graphic file (type pdf)
+<use outputs/figures/cn/q0_03_price_attitude.pdf>
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
  [17]) (./sections/04_overview.tex
@@ -1687,19 +1694,18 @@ File: outputs/figures/cn/q1_02_censoring_structure.pdf Graphic file (type pdf)
 <use outputs/figures/cn/q1_02_censoring_structure.pdf>
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
+ [19]
+File: figures/背景图.png Graphic file (type bmp)
+<figures/背景图.png>
 
-[19]
+[20]
 File: outputs/figures/cn/q1_01_turnbull_curves.pdf Graphic file (type pdf)
 <use outputs/figures/cn/q1_01_turnbull_curves.pdf>
-File: figures/背景图.png Graphic file (type bmp)
-<figures/背景图.png>
- [20]
 File: outputs/figures/cn/q0_01_correlation_heatmap.pdf Graphic file (type pdf)
 <use outputs/figures/cn/q0_01_correlation_heatmap.pdf>
-) (./sections/05_mechanism.tex
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
- [21]
+ [21]) (./sections/05_mechanism.tex
 File: figures/背景图.png Graphic file (type bmp)
 <figures/背景图.png>
  [22]
@@ -1789,15 +1795,15 @@ L3 programming layer <2022/07/14>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DF4738F5BA4887746F804623DC08EA92;7214.
+(rerunfilecheck)             Checksum: 089617EF44BAE3CAC6B6F685ED2E2F95;7214.
  ) 
 Here is how much of TeX's memory you used:
- 33096 strings out of 468168
- 749431 string characters out of 5418930
- 1142810 words of memory out of 5000000
- 61223 multiletter control sequences out of 15000+600000
- 644104 words of font info for 154 fonts, out of 8000000 for 9000
+ 33018 strings out of 468168
+ 747568 string characters out of 5418930
+ 1145810 words of memory out of 5000000
+ 61149 multiletter control sequences out of 15000+600000
+ 644072 words of font info for 150 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,18n,115p,3237b,952s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,18n,115p,3237b,923s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (41 pages).
